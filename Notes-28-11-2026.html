@@ -1,0 +1,1311 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><html lang="my" data-theme="lime"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dashboard · Alpha Live Studio</title>
+<link rel="icon" href="/site/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="/site/studio.css">
+<script src="/site/mywrap.js" defer=""></script>
+<style>
+  /* Dashboard layout on the shared studio.css system.
+     Gold = the one primary action + real selections (selected game, active tab). Red = LIVE only. Everything else is neutral. */
+  html, body { height:100%; }
+  body { overflow:hidden; font-size:14.5px; line-height:1.65; }
+  .hide { display:none !important; }
+  ::-webkit-scrollbar { width:10px; height:10px; } ::-webkit-scrollbar-thumb { background:#2e271e; border-radius:10px; border:2px solid var(--bg); } ::-webkit-scrollbar-track { background:transparent; }
+  .btn.sm { min-height:36px; padding:0 12px; font-size:13.5px; }
+  .btn.block { width:100%; }
+
+  /* top bar: brand · live status · account */
+  .top { height:56px; display:flex; align-items:center; gap:12px; padding:0 16px; border-bottom:1px solid var(--line); background:var(--bg); }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); font-weight:600; white-space:nowrap; text-decoration:none !important; }
+  .brand img { width:28px; height:28px; border-radius:7px; }
+  .sess { display:flex; align-items:center; gap:8px; min-width:0; margin-left:6px; padding-left:16px; border-left:1px solid var(--line); color:var(--muted); font-size:14px; white-space:nowrap; }
+  .sess #sessTxt { overflow:hidden; text-overflow:ellipsis; }
+  .sess .tag { display:none; }
+  .sess.on { color:var(--text); } .sess.on .tag { display:inline-flex; } .sess.on .dot { display:none; }
+  .tag { align-items:center; gap:5px; padding:1px 7px; border-radius:4px; background:var(--live); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.06em; line-height:1.6; }
+  .tag::before { content:""; width:6px; height:6px; border-radius:50%; background:#fff; animation:blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity:.35; } }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--subtle); flex:none; }
+  .dot.on { background:var(--live); box-shadow:0 0 0 3px rgba(239,68,68,.2); } .dot.wait { background:var(--warn); }
+  .grow { flex:1; }
+  .tlink { color:var(--muted); font-size:14px; padding:6px 4px; } .tlink:hover { color:var(--text); text-decoration:none; }
+  .meta { color:var(--muted); font-size:13.5px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .pro .ic { color:var(--gold); }
+
+  /* three columns: setup | games | live controls + activity */
+  .app { height:calc(100% - 56px); display:grid; grid-template-columns:304px minmax(0,1fr) 336px; }
+  .col { overflow-y:auto; min-height:0; }
+  .left { border-right:1px solid var(--line); padding:0 20px 32px; }
+  .mid { padding:24px 28px 56px; }
+  .right { border-left:1px solid var(--line); padding:0 20px 32px; }
+
+  /* groups: separated by dividers, not boxed */
+  .grp { padding:18px 0; border-top:1px solid var(--line); }
+  .studio-sim { display:flex; gap:8px; margin-top:10px; } .studio-sim select { flex:0 0 auto; min-height:34px; } .studio-sim .btn { flex:1; }
+  #studioSim[aria-pressed=true] { background:rgba(255,80,80,.16); color:#ff8a8a; border-color:rgba(255,80,80,.4); box-shadow:none; }
+  .tour-ring { position:fixed; z-index:9998; border-radius:16px; pointer-events:none; box-shadow:0 0 0 3px rgba(var(--ac-rgb,209,254,23),.9), 0 0 0 9999px rgba(0,0,0,.62); transition:all .28s ease; }
+  .tour-card { position:fixed; z-index:9999; width:min(340px, calc(100vw - 32px)); padding:16px 16px 14px; border-radius:18px; border:1px solid var(--line); background:rgba(18,20,24,.96); color:var(--text); box-shadow:0 18px 50px rgba(0,0,0,.5); transition:top .28s ease, left .28s ease; }
+  .tour-card .n { font-size:11.5px; color:var(--muted); margin-bottom:4px; } .tour-card h4 { margin:0 0 6px; font-size:16px; } .tour-card p { margin:0 0 12px; font-size:13.5px; line-height:1.6; color:var(--muted); }
+  .tour-card .b { display:flex; gap:8px; justify-content:flex-end; align-items:center; } .tour-card .b .skip { margin-right:auto; background:none; border:0; color:var(--muted); font-size:12.5px; cursor:pointer; padding:6px 0; }
+  .accts { margin-top:10px; } .accts .al { font-size:12px; color:var(--muted); margin-bottom:6px; } .accts .ac { display:flex; flex-wrap:wrap; gap:6px; }
+  .accts .chip { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 6px 0 12px; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text); font-size:13px; cursor:pointer; }
+  .accts .chip.on { border-color:rgba(var(--ac-rgb,209,254,23),.6); background:rgba(var(--ac-rgb,209,254,23),.12); color:var(--ac-text,var(--gold)); cursor:default; padding-right:12px; }
+  .accts .chip .x { width:22px; height:22px; border:0; border-radius:50%; background:rgba(255,255,255,.08); color:var(--muted); cursor:pointer; font-size:13px; line-height:22px; }
+  .accts .chip.add { border-style:dashed; color:var(--muted); padding-right:12px; } .accts .hint2 { font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5; }
+
+  .klist { display:grid; gap:8px; } .krow { padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.02); }
+  .krow.cur { border-color:rgba(var(--ac-rgb,209,254,23),.55); background:rgba(var(--ac-rgb,209,254,23),.06); }
+  .krow .kt { display:flex; align-items:center; gap:8px; } .krow .kb { font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; background:rgba(255,255,255,.08); color:var(--muted); }
+  .krow .kb.pro { background:rgba(var(--ac-rgb,209,254,23),.16); color:var(--ac-text,var(--gold)); } .krow .kb.off { background:rgba(255,80,80,.14); color:#ff8a8a; }
+  .krow code { font:600 12.5px/1.3 ui-monospace,Menlo,monospace; letter-spacing:.3px; color:var(--text); } .krow small { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+  .krow .ka { display:flex; gap:6px; margin-top:8px; } .krow .ka .btn { flex:1; min-height:32px; }
+
+  .grp:first-child { border-top:0; }
+  .gh { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:13px; font-weight:600; color:var(--muted); line-height:1.5; }
+  .gh .ic { width:16px; height:16px; }
+  .gh .aside { margin-left:auto; font-weight:500; color:var(--subtle); font-variant-numeric:tabular-nums; }
+  .hint { margin:0 0 12px; font-size:13.5px; color:var(--muted); line-height:1.65; }
+  .row { display:flex; align-items:center; gap:8px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  /* switch rows: the whole row is the label, so the touch target is the full width */
+  .sw { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; padding:5px 0; cursor:pointer; user-select:none; }
+  .sw .t { display:flex; align-items:flex-start; gap:10px; font-size:14.5px; line-height:1.5; color:var(--text); }
+  .sw .t > .ic { color:var(--subtle); margin-top:2px; }
+  .sw small { display:block; color:var(--muted); font-size:12.5px; line-height:1.5; }
+  .tgl { position:relative; width:38px; height:22px; flex:none; }
+  .tgl input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
+  .tgl span { position:absolute; inset:0; border-radius:99px; background:var(--line-2); transition:background var(--t) var(--ease); pointer-events:none; }
+  .tgl span::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:var(--muted); transition:transform var(--t) var(--ease), background var(--t); }
+  .tgl input:checked + span { background:var(--text-2); } .tgl input:checked + span::after { transform:translateX(16px); background:var(--bg); }
+  .tgl input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
+
+  /* fields */
+  input:not([type]), input[type=text], input[type=number] { width:100%; min-height:42px; background:var(--surface); border:1px solid var(--line-2); border-radius:8px; padding:8px 12px; font-size:14.5px; color:var(--text); outline:none; transition:border-color var(--t-fast); }
+  textarea { width:100%; background:var(--surface); border:1px solid var(--line-2); border-radius:8px; padding:8px 12px; font:inherit; font-size:14.5px; line-height:1.6; color:var(--text); outline:none; resize:vertical; }
+  textarea:focus { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+  input::placeholder, textarea::placeholder { color:var(--subtle); }
+  input:focus { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+  label.l { display:block; font-size:13px; color:var(--muted); margin:12px 0 6px; line-height:1.5; }
+  .vol { display:flex; align-items:center; gap:10px; padding:0 0 6px 28px; color:var(--subtle); }
+  input[type=range] { flex:1; min-width:0; accent-color:var(--text-2); margin:0; }
+
+  /* segmented choice: neutral, the chosen side gets a gold icon */
+  .seg { display:flex; gap:2px; padding:3px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); }
+  .seg button { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; min-height:36px; padding:0 8px; border:0; background:none; border-radius:7px; color:var(--muted); font-size:13.5px; white-space:nowrap; transition:background var(--t-fast), color var(--t-fast); }
+  .seg button:hover { color:var(--text); }
+  /* Burmese labels are long: let switch labels shrink beside the toggle and segment buttons wrap instead of overflowing the column */
+  .sw .t { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; } .sw .tgl { flex:none; }
+  .seg button { min-width:0; white-space:normal; line-height:1.35; text-align:center; padding:4px 8px; }
+  #voiceSeg { flex-direction:column; } #voiceSeg button { justify-content:flex-start; white-space:nowrap; padding:0 12px; }   /* two voices, one per row: labels stay on one line */
+  .seg button.on { background:var(--raised); color:var(--text); box-shadow:inset 0 0 0 1px var(--line-2); }
+  .seg button.on .ic { color:var(--gold); }
+
+  /* connection */
+  .status { display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:10px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); font-size:14px; }
+  .status b { font-weight:600; }
+  .status .v { margin-left:auto; display:flex; align-items:center; gap:5px; color:var(--text-2); font-size:13px; font-variant-numeric:tabular-nums; }
+  .status.on { border-color:rgba(239,68,68,.45); background:rgba(239,68,68,.07); }
+  .note { display:flex; align-items:flex-start; gap:7px; margin-top:8px; font-size:13px; color:var(--muted); line-height:1.55; } .note .ic { margin-top:2px; }
+
+  /* plan + footer links */
+  .plan .p1 { font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--muted); }
+  .plan .p2 { font-size:18px; font-weight:600; margin:2px 0 0; }
+  .plan .sub { font-size:13px; color:var(--muted); }
+  .meter { height:4px; margin:10px 0 2px; background:var(--line); border-radius:99px; overflow:hidden; } .meter i { display:block; height:100%; background:var(--text-2); }
+  .links { display:flex; gap:4px; padding-top:8px; }
+  .links a, .links button { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; border:0; border-radius:8px; background:none; color:var(--muted); font-size:13.5px; text-decoration:none; }
+  .links a:hover, .links button:hover { background:var(--hover); color:var(--text); }
+  details > summary { list-style:none; cursor:pointer; } details > summary::-webkit-details-marker { display:none; }
+  details > summary .gh { margin:0; } details .chev { margin-left:auto; transition:transform var(--t); } details[open] .chev { transform:rotate(180deg); }
+  details[open] > summary { margin-bottom:2px; }
+
+  /* middle: what is on air now (or how to start) */
+  .now { display:grid; grid-template-columns:84px minmax(0,1fr) auto; gap:20px; align-items:center; padding:16px; margin-bottom:28px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); }
+  .now > img, .now .ph { width:84px; aspect-ratio:3/4; object-fit:cover; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--raised); color:var(--subtle); }
+  .now .lbl { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .now .lbl.warn { color:var(--warn); }
+  .now h2 { font-size:20px; margin:2px 0 4px; }
+  .now p { margin:0; color:var(--muted); font-size:14px; line-height:1.65; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .now .act { display:flex; flex-direction:column; gap:8px; }
+  .now.guest { grid-template-columns:minmax(0,1fr); gap:18px; padding:20px 22px; }
+  .now.guest .act { flex-direction:row; }
+  .now.guest h2 { font-size:18px; margin:0 0 14px; }
+  .flow { list-style:none; margin:0; padding:0; counter-reset:f; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .flow li { counter-increment:f; display:grid; grid-template-columns:24px minmax(0,1fr); column-gap:10px; font-size:13.5px; line-height:1.6; color:var(--muted); }
+  .flow li::before { content:counter(f); grid-row:1 / span 2; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--gold); border:1.5px solid rgba(var(--ac-rgb,233,181,76),.55); }
+  .flow b { color:var(--text); font-weight:600; font-size:14px; }
+
+  /* Go-Live checklist: progress ring + 4 steps; only the next step gets an action */
+  .golive { display:grid; grid-template-columns:64px minmax(0,1fr); gap:6px 18px; padding:18px 20px; margin:-12px 0 28px; border-radius:var(--r-lg);
+    background:radial-gradient(90% 120% at 0% 0%, rgba(var(--ac-rgb,233,181,76),.10), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 40%), rgba(28,30,34,.46);
+    border:1px solid rgba(255,255,255,.12); }
+  .golive .ring { position:relative; width:64px; height:64px; grid-row:1 / span 2; }
+  .golive .ring svg { width:64px; height:64px; transform:rotate(-90deg); }
+  .golive .ring circle { fill:none; stroke-width:6; }
+  .golive .ring .bg { stroke:rgba(255,255,255,.10); }
+  .golive .ring .fg { stroke:var(--gold); stroke-linecap:round; transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1); filter:drop-shadow(0 0 6px rgba(var(--ac-rgb,233,181,76),.45)); }
+  .golive .ring b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--display, inherit); font-size:16px; font-weight:700; }
+  .golive h3 { font-size:16px; align-self:end; }
+  .golive .hint { margin:0; align-self:start; }
+  .golive ol { grid-column:1 / -1; list-style:none; margin:10px 0 0; padding:0; display:grid; gap:4px; }
+  .golive li { display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:12px; min-height:52px; padding:6px 10px; border-radius:14px; }
+  .golive li .mk { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; font-family:var(--display, inherit);
+    border:1.5px solid var(--line-2); color:var(--subtle); }
+  .golive li b { display:block; font-size:14.5px; font-weight:600; line-height:1.45; }
+  .golive li small { display:block; color:var(--muted); font-size:12.5px; line-height:1.5; overflow-wrap:anywhere; }
+  .golive li.done .mk { border:0; background:rgba(255,255,255,.12); color:var(--text); }
+  .golive li.done b { color:var(--text-2); font-weight:500; }
+  .golive li.cur { background:rgba(255,255,255,.04); box-shadow:inset 0 0 0 1px rgba(255,255,255,.10); }
+  .golive li.cur .mk { border-color:var(--gold); color:var(--gold); }
+  @keyframes glPulse { 0% { box-shadow:0 0 0 0 rgba(var(--ac-rgb,233,181,76),.45); } 100% { box-shadow:0 0 0 10px rgba(var(--ac-rgb,233,181,76),0); } }
+  .golive li .wait { display:inline-flex; align-items:center; gap:6px; color:var(--warn); font-size:12.5px; white-space:nowrap; }
+  @media (max-width:640px) { .golive { grid-template-columns:52px minmax(0,1fr); padding:14px; margin:-8px 0 22px; } .golive .ring, .golive .ring svg { width:52px; height:52px; }
+    .golive li { grid-template-columns:28px minmax(0,1fr); } .golive li .btn, .golive li .wait { grid-column:2; justify-self:start; } }
+  @media (prefers-reduced-motion: reduce) { .golive li.cur .mk { animation:none; } }
+
+  /* Live report: last (or current) live in numbers + top gifters, and a 1080x1920 share picture */
+  .report { padding:18px 20px 16px; margin:-12px 0 28px; border-radius:var(--r-lg);
+    background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 40%), rgba(28,30,34,.46); border:1px solid rgba(255,255,255,.12); }
+  .report .rh { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .report .rh h3 { font-size:16px; display:flex; align-items:center; gap:8px; }
+  .report .rh select { margin-left:auto; width:auto; min-height:34px; padding:2px 10px; font-size:12.5px; color:var(--text-2); }
+  .report .when { margin:2px 0 0; color:var(--muted); font-size:13px; }
+  .report .big { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin:14px 0 2px; }
+  .report .big b { font-family:var(--display, inherit); font-size:40px; font-weight:800; line-height:1.1; color:var(--ac-text, var(--gold)); font-variant-numeric:tabular-nums; }
+  .report .big span { color:var(--muted); font-size:13.5px; }
+  .report .tl3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 14px; }
+  .report .tl { padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid var(--line); min-width:0; }
+  .report .tl b { display:block; font-family:var(--display, inherit); font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .report .tl small { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:12px; line-height:1.4; }
+  .report .tl small .ic { width:14px; height:14px; color:var(--subtle); }
+  .report .tops { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 18px; }
+  .report .tops h4 { margin:0 0 4px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .report .tp { display:flex; align-items:center; gap:10px; padding:6px 0; border-top:1px solid var(--line); min-width:0; }
+  .report .tp:first-of-type { border-top:0; }
+  .report .tp .r { width:16px; text-align:center; font-family:var(--display, inherit); font-weight:700; color:var(--ac-text, var(--gold)); }
+  .report .tp img, .report .tp .ph { width:30px; height:30px; flex:none; border-radius:50%; object-fit:cover; background:var(--raised); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; }
+  .report .tp .gi { border-radius:6px; object-fit:contain; background:none; }
+  .report .tp .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13.5px; font-weight:500; }
+  .report .tp .c { font-family:var(--display, inherit); font-size:13px; color:var(--text-2); font-variant-numeric:tabular-nums; }
+  .report .none { color:var(--subtle); font-size:13px; padding:6px 0; }
+  .report .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  @media (max-width:640px) { .report { padding:14px; margin:-8px 0 22px; } .report .big b { font-size:32px; } .report .tops { grid-template-columns:1fr; } .report .rh select { margin-left:0; width:100%; } }
+
+  /* sign-in gate: nothing of the dashboard is drawn until the visitor signs in with Google */
+  body.gated > :not(#gate):not(script) { display:none !important; }
+  .gate { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:24px; background:radial-gradient(900px 700px at 50% 30%, rgba(var(--ac-rgb,209,254,23),.10), transparent 70%), var(--bg); }
+  .gate.hide { display:none; }
+  .gate-box { width:min(420px,100%); text-align:center; padding:36px 28px 28px; border-radius:24px; background:rgba(255,255,255,.04); border:1px solid var(--line); }
+  .gate-box img { border-radius:18px; margin:0 auto 14px; display:block; }
+  .gate-box h1 { font-size:24px; margin-bottom:8px; } .gate-box > p { color:var(--muted); margin:0 0 20px; }
+  .gate-box .legal { font-size:12px; color:var(--muted); margin:18px 0 0; } .gate-box .back { display:inline-block; margin-top:16px; color:var(--muted); font-size:13.5px; }
+
+  /* TikTok username verification card */
+  .vf { margin:10px 0 2px; padding:12px 14px; border-radius:var(--r); border:1px solid var(--line); background:rgba(255,255,255,.035); font-size:13.5px; line-height:1.55; color:var(--text-2); }
+  .vf.hide { display:none; }
+  .vf b.t { display:flex; align-items:center; gap:8px; color:var(--text); font-size:14px; margin-bottom:4px; }
+  .vf.ok { padding:8px 12px; } .vf.ok b.t { margin:0; color:var(--ok, #4ade80); font-weight:600; }
+  .vf.warn { border-color:rgba(251,191,36,.45); }
+  .vf .code { display:flex; align-items:center; gap:10px; margin:10px 0 4px; }
+  .vf .code span { font:700 22px/1 ui-monospace,Menlo,monospace; letter-spacing:2px; color:var(--text); padding:8px 14px; border-radius:10px; background:rgba(var(--ac-rgb,209,254,23),.12); border:1px solid rgba(var(--ac-rgb,209,254,23),.35); }
+  .vf small { display:block; color:var(--muted); margin-top:6px; }
+  .gl-tip { grid-column:1 / -1; width:100%; margin:10px 0 0; font-size:13px; color:var(--muted); } .gl-tip .lnk { border:0; background:none; padding:0; color:var(--ac-text,var(--gold)); font:inherit; text-decoration:underline; cursor:pointer; }
+
+  /* Google sign-in step */
+  .gbtn { display:flex; justify-content:center; min-height:44px; margin:6px 0 4px; }
+  .gacct { display:none; align-items:center; gap:10px; padding:10px 12px; margin:0 0 12px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid var(--line); font-size:13.5px; }
+  .gacct.on { display:flex; } .gacct img { width:28px; height:28px; border-radius:50%; } .gacct b { display:block; font-weight:600; } .gacct small { color:var(--muted); }
+  .gnote { text-align:center; margin-top:10px !important; }
+  .legal { margin-top:14px !important; font-size:12px !important; text-align:center; }
+
+  /* catalog: underline tabs + search, then one grid per category */
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+  .bar h2 { font-size:17px; flex:1; }
+  .tabs { order:3; flex:1 0 100%; min-width:0; display:flex; gap:16px; margin-top:6px; overflow-x:auto; scrollbar-width:none; } .tabs::-webkit-scrollbar { display:none; }
+  .tabs.more { -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }   /* more tabs to scroll to */
+  .tabs button { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 1px; margin-bottom:-1px; border:0; border-bottom:2px solid transparent; background:none; color:var(--muted); font-size:14px; white-space:nowrap; transition:color var(--t-fast), border-color var(--t-fast); }
+  .tabs button:hover { color:var(--text); }
+  .tabs button.on { color:var(--text); border-bottom-color:var(--gold); font-weight:600; }
+  .tabs .n { color:var(--subtle); font-size:12.5px; font-weight:400; font-variant-numeric:tabular-nums; }
+  .search { position:relative; flex:none; width:240px; }
+  .search input { min-height:38px; padding-left:36px; font-size:14px; }
+  .search .ic { position:absolute; left:11px; top:10px; color:var(--subtle); pointer-events:none; }
+  .cat { margin-bottom:34px; }
+  .cat .hd { display:flex; align-items:center; gap:9px; }
+  .cat .hd .ic { color:var(--subtle); }
+  .cat .hd h3 { font-size:16px; font-weight:600; }
+  .cat .hd .n { color:var(--subtle); font-size:13px; }
+  .cat p.d { margin:2px 0 14px; color:var(--muted); font-size:13.5px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:22px 16px; }
+  .tile { display:block; align-self:start; padding:0; border:0; background:none; text-align:left; color:var(--text); }
+  .tile .im { position:relative; display:block; border-radius:var(--r); overflow:hidden; background:var(--raised); outline:1px solid var(--line); outline-offset:-1px; transition:outline-color var(--t-fast); }
+  .tile img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; transition:transform var(--t) var(--ease); }
+  .tile:hover img { transform:scale(1.03); } .tile:hover .im { outline-color:var(--line-2); }
+  .tile.sel .im { outline:2px solid var(--gold); outline-offset:2px; }
+  .tile .nm { display:block; margin-top:8px; font-size:14px; font-weight:600; line-height:1.5; text-wrap:balance; }
+  .tile .mt { display:block; font-size:12.5px; color:var(--subtle); line-height:1.5; } .tile .mt em { font-style:normal; color:var(--gold); } .tile .mt b.pro-tag { font-weight:600; color:var(--ac-text, var(--ac)); }
+  .tile .air { position:absolute; top:8px; left:8px; display:inline-flex; }
+  .tile .air.idle { padding:1px 7px; border-radius:4px; background:rgba(13,11,9,.86); color:var(--text); font-size:11.5px; font-weight:600; }
+  .empty { text-wrap:balance; padding:18px 12px; color:var(--muted); font-size:13.5px; line-height:1.65; text-align:center; border:1px dashed var(--line-2); border-radius:var(--r); }
+
+  /* right: live controls, then platform activity */
+  .pad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; }
+  .pad button { position:relative; min-height:50px; padding:6px 8px 6px 14px; border:1px solid var(--line); border-radius:8px; background:var(--raised); color:var(--text); font-size:13.5px; font-weight:500; line-height:1.4; text-align:left; transition:background var(--t-fast), border-color var(--t-fast), transform var(--t-fast); }
+  .pad button::before { content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:0 3px 3px 0; background:var(--c, var(--subtle)); }
+  .pad button:hover { background:var(--hover); } .pad button:active { transform:scale(.97); } .pad button.hit { border-color:var(--gold); }
+  .tests { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+  .tests button { min-height:40px; padding:0 8px; border:1px solid var(--line); border-radius:8px; background:var(--raised); color:var(--text); font-size:13.5px; transition:background var(--t-fast); }
+  .tests button:hover { background:var(--hover); } .tests .wide { grid-column:1/-1; color:var(--bad); }
+  .rtp { margin:12px 0 10px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .climb { width:100%; min-height:60px; font-size:17px; }
+  .list { display:flex; flex-direction:column; max-height:300px; overflow-y:auto; }
+  .cr, .gf, .rk { display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--line); }
+  .cr:first-child, .gf:first-child, .rk:first-child { border-top:0; }
+  .nm { flex:1; min-width:0; } .nm b { display:block; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .nm small { display:block; color:var(--subtle); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .av { position:relative; width:32px; height:32px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:600; }
+  .av::after { content:""; position:absolute; right:-2px; bottom:-2px; width:10px; height:10px; border-radius:50%; background:var(--live); border:2px solid var(--bg); }
+  .vw, .val, .coins { display:flex; align-items:center; gap:5px; color:var(--text-2); font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .vw .ic, .val .ic, .coins .ic { color:var(--subtle); }
+  .rk { cursor:pointer; } .rk:hover .nm b { color:var(--gold); }
+  .rk .n { width:18px; text-align:center; color:var(--subtle); font-weight:600; font-variant-numeric:tabular-nums; }
+  .rk img { width:44px; height:33px; object-fit:cover; border-radius:6px; flex:none; }
+  .rkseg { margin-bottom:6px; }
+  .top1 { display:flex; align-items:center; gap:12px; padding:10px 12px; margin-bottom:4px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); }
+  .top1 small { display:block; color:var(--gold); font-size:12px; font-weight:600; } .top1 b { font-size:14.5px; font-weight:600; }
+  .top1 .coins { color:var(--text); } .top1 .coins .ic { color:var(--gold); }
+  .gimg { width:32px; height:32px; object-fit:contain; flex:none; }
+  .gph { width:32px; height:32px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--subtle); background:var(--raised); border-radius:8px; }
+
+  /* modals, toast */
+  .modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.62); }
+  .box { width:100%; max-width:420px; max-height:92vh; overflow-y:auto; padding:24px; background:var(--surface); border:1px solid var(--line-2); border-radius:var(--r-lg); }
+  .box h3 { display:flex; align-items:center; gap:10px; font-size:17px; } .box h3 .ic { color:var(--muted); }
+  .box p.s { margin:4px 0 14px; color:var(--muted); font-size:14px; line-height:1.65; }
+  .x { width:40px; height:40px; flex:none; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-2); border-radius:8px; background:none; color:var(--muted); }
+  .x:hover { color:var(--text); background:var(--hover); }
+  .err { color:var(--bad); font-size:13px; margin-top:6px; }
+  .or { display:flex; align-items:center; gap:12px; margin:22px 0; color:var(--subtle); font-size:12.5px; } .or::before, .or::after { content:""; flex:1; height:1px; background:var(--line-2); }
+  .copyrow { display:flex; gap:6px; } .copyrow input { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; } .copyrow .btn { padding:0 12px; flex:none; }
+  .toast { position:fixed; left:50%; bottom:28px; z-index:60; display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:var(--r); background:var(--raised); border:1px solid var(--line-2); color:var(--text); font-size:14px; opacity:0; transform:translateX(-50%) translateY(12px); transition:opacity var(--t), transform var(--t) var(--ease); pointer-events:none; max-width:calc(100% - 32px); }
+  .toast .ic { color:var(--ok); } .toast.show { opacity:1; transform:translateX(-50%); }
+
+  /* tablet + phone: one column at a time, bottom tabs */
+  .bottom { display:none; }
+  @media (max-width:1180px) {
+    .app { grid-template-columns:1fr; height:calc(100% - 56px - 60px - env(safe-area-inset-bottom)); }
+    .app .col { display:none; }
+    body[data-tab=controls] .left, body[data-tab=games] .mid, body[data-tab=live] .right { display:block; }
+    .left, .right { border:0; padding:4px 16px 24px; }
+    .left > *, .right > * { max-width:640px; margin-left:auto; margin-right:auto; }
+    .bottom { position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; height:calc(60px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); background:var(--bg); border-top:1px solid var(--line); }
+    .bottom button { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:48px; border:0; background:none; color:var(--muted); font-size:12.5px; line-height:1.4; }
+    .bottom button .ic { width:22px; height:22px; }
+    .bottom button.on { color:var(--text); } .bottom button.on .ic { color:var(--gold); }
+    .hide-m { display:none !important; }
+    .toast { bottom:76px; }
+  }
+  @media (max-width:640px) {
+    .top { gap:8px; padding:0 12px; } .brand span { display:none; } .sess { margin-left:2px; padding-left:10px; }
+    .mid { padding:16px 16px 32px; }
+    .now { grid-template-columns:64px minmax(0,1fr); gap:14px; padding:14px; margin-bottom:22px; }
+    .now > img, .now .ph { width:64px; }
+    .now h2 { font-size:17px; }
+    .now .act { grid-column:1 / -1; flex-direction:row; } .now .act .btn { flex:1; }
+    .now.guest { grid-template-columns:1fr; padding:16px; }
+    .flow { grid-template-columns:1fr; gap:12px; }
+    .bar { margin-bottom:20px; } .bar h2 { flex:1 0 100%; margin-bottom:8px; }
+    .search { flex:1 0 100%; width:auto; }
+    .now.guest .act .btn { flex:1; }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:18px 12px; }
+    .tile .nm { font-size:13.5px; }
+  }
+</style>
+<link rel="stylesheet" href="/site/alpha.css?v=6">
+<script src="/site/alpha-theme.js?v=2"></script>
+<link rel="stylesheet" href="/site/studio-controls.css">
+</head>
+<body data-tab="games" __processed_8b359d77-f742-4415-9fc0-32d95f80c5e5__="true">
+<div id="gate" class="gate hide" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-box">
+    <img src="/site/icon-192.png" alt="" width="72" height="72">
+    <h1 id="gateTitle">Alpha Live Studio</h1>
+    <p>Dashboard ကို သုံး​ဖို့ Google အ​ကော⁠င့်​နဲ့ ဝ⁠င်​ပါ။ Password မ​လို​ပါ။</p>
+    <div id="gateBtn" class="gbtn"></div>
+    <div class="err" id="gateErr"></div>
+    <p class="legal">ဝ⁠င်​ခြ⁠င်း​ဖြ⁠င့် <a href="/terms">စ⁠ည်း⁠က⁠မ်း​ချ⁠က်</a> နဲ့ <a href="/privacy">ကို⁠ယ်​ရေး​အ⁠ချ⁠က်⁠အ⁠လ⁠က် မူ​ဝါ⁠ဒ</a> ကို သ⁠ဘော⁠တူ​ပါ​တ⁠ယ်။</p>
+    <a class="back" href="/">← Home ကို ပြ⁠န်⁠သွား​မ⁠ယ်</a>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="/"><img src="/site/icon-64.png" alt="" width="28" height="28"><span>Alpha Live Studio</span></a>
+  <div class="sess" id="sess" role="status" title="Live အခြေအနေ"><span class="tag">LIVE</span><span class="dot" id="sessDot"></span><span id="sessTxt">Live မ​ရှိ​သေး</span></div>
+  <div class="grow"></div><button type="button" class="th-btn" aria-label="အရောင်: Lime — နှိပ်ရင် နောက်တစ်ရောင်"><i></i></button>
+  <a class="tlink hide-m" href="/guide">လ⁠မ်း⁠ညွှ⁠န်</a>
+  <button class="btn btn-quiet sm hide-m" id="topLink"><svg class="ic sm"><use href="/site/icons.svg#i-link"></use></svg>Overlay link</button>
+  <span class="meta hide hide-m" id="freePill"></span>
+  <a class="btn btn-quiet sm pro" id="proBtn" href="/buy"><svg class="ic sm"><use href="/site/icons.svg#i-crown"></use></svg>Pro</a>
+  <button class="btn btn-quiet sm" id="loginBtn"><svg class="ic sm"><use href="/site/icons.svg#i-key"></use></svg>ဝ⁠င်​မ⁠ယ်</button>
+</header>
+
+<div class="app">
+  <!-- LEFT: connection + stream settings -->
+  <aside class="col left" aria-label="ချိန်ညှိ">
+    <section class="grp" id="guestCard">
+      <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-radio"></use></svg>TikTok ချိ⁠တ်⁠ဆ⁠က်​မှု</div>
+      <p class="hint">TikTok username ထ⁠ည့်​ပြီး အ⁠ခ⁠မဲ့ စ⁠မ်း​ကြ⁠ည့်⁠ပါ။ Password မ​လို​ပါ။</p>
+      <button class="btn btn-quiet block" data-open-login="">အ⁠ခ⁠မဲ့ စ​မ⁠ယ် / Key နဲ့ ဝ⁠င်​မ⁠ယ်</button>
+    </section>
+
+    <div id="meCards" class="hide">
+      <section class="grp">
+        <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-radio"></use></svg><span id="studioConnectionTitle">TikTok ချိ⁠တ်⁠ဆ⁠က်​မှု</span></div>
+        <div class="status" id="stBox"><span class="dot" id="stDot"></span><b id="stTxt">—</b><span class="v" id="stViewers"></span></div>
+        <div class="row"><input id="username" placeholder="@yourtiktok" autocomplete="off" aria-label="TikTok username"><button class="btn btn-primary" id="connect">ချိ⁠တ်​မ⁠ယ်</button></div>
+        <div class="accts hide" id="acctBox"></div>
+        <div class="vf hide" id="vfBox"></div>
+        <div class="note"><svg class="ic sm"><use href="/site/icons.svg#i-monitor"></use></svg><span id="stOvl"></span></div>
+        <button class="btn btn-quiet block" id="openStudio" style="margin-top:12px"><svg class="ic sm"><use href="/site/icons.svg#i-monitor"></use></svg>Studio Preview</button>
+        <button class="btn btn-quiet block" id="openBroadcast" style="display:none"><svg class="ic sm"><use href="/site/icons.svg#i-radio"></use></svg>Live setup</button>
+        <button class="btn btn-quiet block" id="openSetup" style="margin-top:12px"><svg class="ic sm"><use href="/site/icons.svg#i-link"></use></svg>Setup · Overlay link</button>
+        <button class="btn btn-quiet sm block" id="tourAgain" style="margin-top:8px;opacity:.75">လ⁠မ်း⁠ညွှ⁠န် ပြ⁠န်​ကြ⁠ည့်​မ⁠ယ်</button>
+      </section>
+
+      <section class="grp">
+        <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-monitor"></use></svg>ပြ⁠သ​မှု</div>
+        <p class="hint" style="margin:0 0 10px">9:16 / 16:9၊ နော⁠က်⁠ခံ သီ⁠ချ⁠င်း၊ TikTok လုံ⁠ခြုံ mode၊ ထိ⁠ပ်​ဆုံး စာ⁠ရ⁠င်း၊ Effects တွေ​ကို <a href="#" id="openStudio2">Studio Preview</a> ထဲ​မှာ ပြ⁠င်​ပြီး ချ⁠က်⁠ချ⁠င်း ကြ⁠ည့်​လို့​ရ​ပါ​ပြီ</p>
+        <div hidden="">
+        <div class="seg" id="ratioSeg" style="margin-bottom:6px"><button data-ratio="9x16"><svg class="ic sm"><use href="/site/icons.svg#i-phone"></use></svg>9:16 ဒေါ⁠င်</button><button data-ratio="16x9"><svg class="ic sm"><use href="/site/icons.svg#i-monitor"></use></svg>16:9 ဘေး⁠တို⁠က်</button></div>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-music"></use></svg>နော⁠က်⁠ခံ သီ⁠ချ⁠င်း</span><span class="tgl"><input type="checkbox" id="bgm"><span></span></span></label>
+        <div class="vol"><svg class="ic sm"><use href="/site/icons.svg#i-volume"></use></svg><input type="range" id="vol" min="0" max="1" step="0.05" title="အသံ ကျယ်/တိုး" aria-label="နောက်ခံ သီချင်း အသံ ကျယ်/တိုး"></div>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-shield"></use></svg><span>TikTok လုံ⁠ခြုံ mode<small>Gift အ⁠လို⁠လို မ​တော⁠င်း</small></span></span><span class="tgl"><input type="checkbox" id="safe"><span></span></span></label>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-trophy"></use></svg>ထိ⁠ပ်​ဆုံး စာ⁠ရ⁠င်း</span><span class="tgl"><input type="checkbox" id="board"><span></span></span></label>
+        </div>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-signal"></use></svg><span>"Live နေ​သူ" စာ⁠ရ⁠င်း​မှာ ပြ​မ⁠ယ်<small>Website မှာ ကို⁠ယ့်​နာ⁠မ⁠ည် ပေါ်​မ⁠ယ်</small></span></span><span class="tgl"><input type="checkbox" id="listed"><span></span></span></label>
+      </section>
+
+      <details class="grp" hidden="">
+        <summary><div class="gh"><svg class="ic"><use href="/site/icons.svg#i-wand"></use></svg>Effects<svg class="ic sm chev"><use href="/site/icons.svg#i-chev"></use></svg></div></summary>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-heart"></use></svg>Like ပ⁠န်း​ရေ⁠ပ⁠န်း</span><span class="tgl"><input type="checkbox" data-fx="likeFountain"><span></span></span></label>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-zap"></use></svg>Gift မီး⁠ပ⁠န်း</span><span class="tgl"><input type="checkbox" data-fx="giftFirework"><span></span></span></label>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-send"></use></svg>Share လေ⁠ယာ⁠ဉ်</span><span class="tgl"><input type="checkbox" data-fx="sharePlane"><span></span></span></label>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-userplus"></use></svg>Follow ပူ⁠ဖော⁠င်း</span><span class="tgl"><input type="checkbox" data-fx="followBalloon"><span></span></span></label>
+      </details>
+
+      <section class="grp">
+        <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-mic"></use></svg>Comment ဖ⁠တ်​သံ</div>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-chat"></use></svg><span>Comment ဖ⁠တ်<small>ဆဲ​စာ၊ link၊ ဖု⁠န်း​နံ⁠ပါ⁠တ် မ​ဖ⁠တ်</small></span></span><span class="tgl"><input type="checkbox" data-fx="commentReader"><span></span></span></label>
+        <div class="seg" id="voiceSeg" style="margin-top:8px"><button data-voice="nilar"><svg class="ic sm"><use href="/site/icons.svg#i-user"></use></svg>နီ⁠လာ · မိ⁠န်း⁠က⁠လေး</button><button data-voice="thiha"><svg class="ic sm"><use href="/site/icons.svg#i-user"></use></svg>သီ⁠ဟ · ယော⁠က်ျား​လေး</button></div>
+      </section>
+
+      <details class="grp">
+        <summary><div class="gh"><svg class="ic"><use href="/site/icons.svg#i-mic"></use></svg>မြ⁠န်⁠မာ အ⁠သံ<svg class="ic sm chev"><use href="/site/icons.svg#i-chev"></use></svg></div></summary>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-wave"></use></svg><span>ဝ⁠င်​လာ​သူ ကြို⁠ဆို<small>"Mya Mya၊ Ko Zaw တို့​ကို ကြို⁠ဆို​ပါ​တ⁠ယ်"</small></span></span><span class="tgl"><input type="checkbox" data-fx="welcome"><span></span></span></label>
+        <label class="sw"><span class="t"><svg class="ic"><use href="/site/icons.svg#i-gift"></use></svg>Gift ပို့​သူ​ကို ကျေး⁠ဇူး⁠တ⁠င်</span><span class="tgl"><input type="checkbox" data-fx="thankGifts"><span></span></span></label>
+      </details>
+
+      <details class="grp">
+        <summary><div class="gh"><svg class="ic"><use href="/site/icons.svg#i-target"></use></svg>ပ⁠န်း⁠တို⁠င် / အ⁠သ⁠င်း<svg class="ic sm chev"><use href="/site/icons.svg#i-chev"></use></svg></div></summary>
+        <label class="l" for="gtitle">ပ⁠န်း⁠တို⁠င် ခေါ⁠င်း⁠စ⁠ဉ်</label><input id="gtitle">
+        <div class="row2"><div><label class="l" for="gcoins">ပ⁠ထ⁠မ ပ⁠န်း⁠တို⁠င် (coins)</label><input id="gcoins" type="number" min="10"></div><div><label class="l" for="gstep">နော⁠က်⁠ထ⁠ပ် တိုး</label><input id="gstep" type="number" min="10"></div></div>
+        <label class="l" for="likes">Like ဘ⁠ယ်​နှ​ခု ပြ⁠ည့်​တို⁠င်း အ⁠ခ⁠မ်း⁠အ⁠နား</label><input id="likes" type="number" min="0">
+        <div class="row2"><div><label class="l" for="team1">လွ⁠န်⁠ဆွဲ အ⁠သ⁠င်း 1</label><input id="team1"></div><div><label class="l" for="team2">အ⁠သ⁠င်း 2</label><input id="team2"></div></div>
+        <label class="l" for="matches">လ⁠က်​ဝှေ့ ပွဲ​စ⁠ဉ် — တ⁠စ်​ကြော⁠င်း တ⁠စ်​ပွဲ</label>
+        <textarea id="matches" rows="4" placeholder="စမ်းရည်မိုး - အောင်ဇဘူ
+ရန်ကုန် - မန္တလေး"></textarea>
+        <p class="hint" style="margin:6px 0 0">ဒီ​ပွဲ​တွေ​ကို အ​ရ⁠င် ချ​ပြီး ပြီး​ရ⁠င် မြို့/ပြ⁠ည်⁠န⁠ယ် အ⁠လှ⁠ည့်⁠ကျ ဆ⁠က်​ချ​ပါ​မ⁠ယ်။ ဗ⁠လာ⁠ထား​ရ⁠င် မြို့​တွေ​ပဲ ချ​ပါ​မ⁠ယ်။</p>
+      </details>
+
+      <section class="grp plan">
+        <div class="p1" id="planTag">PLAN</div>
+        <div class="p2" id="planName">—</div>
+        <div class="sub" id="planSub"></div>
+        <div class="meter hide" id="freeMeterBox"><i id="freeMeter"></i></div>
+        <a class="btn btn-quiet block pro" href="/buy" id="planBuy" style="margin-top:12px"><svg class="ic sm"><use href="/site/icons.svg#i-crown"></use></svg>Pro ဝ⁠ယ်​မ⁠ယ်</a>
+        <div class="links"><a href="/guide"><svg class="ic sm"><use href="/site/icons.svg#i-book"></use></svg>လ⁠မ်း⁠ညွှ⁠န်</a><button id="logout"><svg class="ic sm"><use href="/site/icons.svg#i-logout"></use></svg>ထွ⁠က်​မ⁠ယ်</button></div>
+      </section>
+      <section class="grp hide" id="myKeys">
+        <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-key"></use></svg>ကျွ⁠န်ု⁠ပ်​၏ Key များ</div>
+        <div class="klist" id="keyList"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- MIDDLE: on air now, then the games -->
+  <main class="col mid">
+    <div class="now guest" id="hero"><div><h2>TikTok LIVE ကို ကြ⁠ည့်⁠သူ​တွေ က⁠စား​လို့​ရ​တဲ့ ပွဲ ဖြ⁠စ်​အော⁠င်</h2><ol class="flow">
+      <li><b>TikTok username ထ⁠ည့်</b>Password မ​လို၊ တ⁠စ်​ရ⁠က် 30 မိ⁠န⁠စ် အ⁠ခ⁠မဲ့</li>
+      <li><b>Overlay link ကို တ⁠စ်⁠ခါ​ပဲ ထ⁠ည့်</b>TikTok LIVE Studio သို့⁠မ⁠ဟု⁠တ် OBS မှာ</li>
+      <li><b>ဂိ⁠မ်း ရွေး</b>ကြ⁠ည့်⁠သူ​တွေ comment၊ like၊ gift နဲ့ က⁠စား​ကြ​မ⁠ယ်</li></ol></div>
+      <div class="act"><button class="btn btn-primary" data-open-login=""><svg class="ic sm"><use href="/site/icons.svg#i-play"></use></svg>အ⁠ခ⁠မဲ့ စ​မ⁠ယ်</button><a class="btn btn-quiet" href="/guide"><svg class="ic sm"><use href="/site/icons.svg#i-book"></use></svg>လ⁠မ်း⁠ညွှ⁠န်</a></div></div>
+    <section class="golive hide" id="golive" aria-label="Live လွှင့်ဖို့ အဆင်သင့် စစ်ရန်" aria-live="polite"></section>
+    <section class="report hide" id="report" aria-label="Live အစီရင်ခံစာ"></section>
+    <div class="bar">
+      <h2>ဂိ⁠မ်း ရွေး​ရ⁠န်</h2>
+      <div class="tabs more" id="chips" role="toolbar" aria-label="ဂိမ်း အမျိုးအစား"><button class="on" data-cat="all" aria-pressed="true">အား⁠လုံး <span class="n">27</span></button><button class="" data-cat="player" aria-pressed="false">တ⁠စ်​ယော⁠က်​ချ⁠င်း <span class="n">2</span></button><button class="" data-cat="team" aria-pressed="false">အ⁠သ⁠င်း​ခွဲ <span class="n">10</span></button><button class="" data-cat="coop" aria-pressed="false">အ⁠တူ​တို⁠က် <span class="n">2</span></button><button class="" data-cat="host" aria-pressed="false">Host က⁠စား <span class="n">1</span></button><button class="" data-cat="quiz" aria-pressed="false">ဉာ⁠ဏ်​စ⁠မ်း <span class="n">2</span></button><button class="" data-cat="fun" aria-pressed="false">ပျော်​စ⁠ရာ <span class="n">3</span></button><button class="" data-cat="pagoda" aria-pressed="false">ဘု⁠ရား <span class="n">7</span></button></div>
+      <div class="search"><svg class="ic sm"><use href="/site/icons.svg#i-search"></use></svg><input id="search" placeholder="ဂိမ်း ရှာရန်" aria-label="ဂိမ်း ရှာရန်"></div>
+    </div>
+    <div id="catalog"><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-flag"></use></svg><h3>တ⁠စ်​ယော⁠က်​ချ⁠င်း</h3><span class="n">2 ခု</span></div><p class="d">ကြ⁠ည့်​တဲ့​သူ တ⁠စ်​ယော⁠က်​ချ⁠င်း ကို⁠ယ်⁠ပို⁠င် ဇာ⁠တ်⁠ကော⁠င်​နဲ့ ပြို⁠င်​တ⁠ယ်။ တ⁠စ်​ယော⁠က်​ပဲ နို⁠င်​မ⁠ယ်။</p><div class="grid"><button class="tile " data-s="island" aria-pressed="false" title="Comment ရေးရင် ကျွန်းပေါ် တက်ရ — အုန်းသီး၊ ငါးမန်း၊ ဥက္ကာခဲ၊ ဆူနာမီ၊ ဒိုင်နိုဆော ရှောင်ပြီး နောက်ဆုံး ကျန်သူ နိုင် · Gift = ပူဖောင်းကာ + ဘေးဒုက္ခ"><span class="im"><img src="/posters/island.jpg?v=2" onerror="this.onerror=null;this.src='/games/island/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ရှ⁠င်⁠သ⁠န်​ရေး ကျွ⁠န်း 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="marble" aria-pressed="false" title="Comment ရေးရင် ကိုယ့်ပုံပါတဲ့ ဂေါ်လီနဲ့ ဝင်ပြိုင် — Boost · ချော် · ပစ် · မိုးကြိုး · ငလျင်"><span class="im"><img src="/posters/marble.jpg?v=2" onerror="this.onerror=null;this.src='/games/marble/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button></div></section><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-swords"></use></svg><h3>အ⁠သ⁠င်း​ခွဲ</h3><span class="n">10 ခု</span></div><p class="d">အ⁠သ⁠င်း​ရွေး​ပြီး ကို⁠ယ့်​အ⁠သ⁠င်း​ကို အား⁠ပေး​ကြ။ လူ မ⁠ဟု⁠တ်​ဘဲ အ⁠သ⁠င်း နို⁠င်​တ⁠ယ်။</p><div class="grid"><button class="tile " data-s="blockrun" aria-pressed="false" title="Comment / Like / Join လုပ်ရင် ကိုယ့်ပုံနဲ့ ဝင်ပြေးမယ် · 1 / ပြေး = အရှိန်တင် · 1+ အပြေး · 5+ ဆိုက်ကား · 10+ ဆိုင်ကယ် · 30+ ထော်လာဂျီ · 99+ ဒုံးပျံ · 199+ မိုးကြိုး · 299+ ဘီလူး · 499+ မုန်တိုင်း · မြန်မာရှုခင်း ၃ မျိုးမှာ အတူပြိုင်မယ်"><span class="im"><img src="/games/blockrun/thumb.jpg" onerror="this.onerror=null;this.src='/games/blockrun/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ပြေး​ပွဲ 3D</span><span class="mt"><b class="pro-tag">Pro</b> · <em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="football" aria-pressed="false" title="မြို့ မြို့ ဘောလုံးပွဲ — 1/2 ရေး အားပေး · Like = အရှိန်"><span class="im"><img src="/posters/football.jpg?v=2" onerror="this.onerror=null;this.src='/games/football/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ဘော⁠လုံး​ပွဲ 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="derby" aria-pressed="false" title="1-6 ရေးပြီး ကိုယ့်တိုင်း/မြို့ အသင်းဝင် — Gallop · Sprint · အတောင်ပံ · မိုးကြိုး · ဂဠုန်"><span class="im"><img src="/posters/derby.jpg?v=2" onerror="this.onerror=null;this.src='/games/derby/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="lethwei" aria-pressed="false" title="ပွဲတိုင်း မြို့/လူ အသစ် ချကြ — 1/2 ရေး အားပေး · fight ရေး ကိုယ်တိုင်တိုက် · ဖင်ထိုး · ဖိနပ်ပစ် · ဖင်လေ · ဖင်နဲ့ပွတ် · ထိုင်ခုံ · ကြက်ဖ · ကြီးထွား · ဒိုင်နိုဆော"><span class="im"><img src="/posters/lethwei.jpg?v=2" onerror="this.onerror=null;this.src='/games/lethwei/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">မြ⁠န်⁠မာ လ⁠က်​ဝှေ့ 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="race" aria-pressed="false" title="ဆိုက်ကား · နွားလှည်း · သုံးဘီး · ဆိုင်ကယ် — 1-4 ရေးပြီး အသင်းဝင်၊ Like = အရှိန်၊ 3D Gift = ဟွန်း · Nitro မီးတောက် · ဆီကွက်ချော် · မိုးကြိုး · ဂဠုန် ချီပျံ"><span class="im"><img src="/posters/race.jpg?v=2" onerror="this.onerror=null;this.src='/games/race3d/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">မြ⁠န်⁠မာ ယာ⁠ဉ်​ပြို⁠င်⁠ပွဲ 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="tug" aria-pressed="false" title="1 / 2 ရေးပြီး အသင်းဝင် — Like နဲ့ ဆွဲ · ငှက်ပျောခွံ · ကြက် · လက်အိတ် · ဒိုင်နိုဆော"><span class="im"><img src="/posters/tug.jpg?v=2" onerror="this.onerror=null;this.src='/games/tug3d/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">လွ⁠န်⁠ဆွဲ​ပွဲ 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="boysgirls" aria-pressed="false" title="1 ရေး = ကျား ၊ 2 ရေး = မ — Like နဲ့ ဆွဲ"><span class="im"><img src="/posters/tug.jpg?v=2" onerror="this.onerror=null;this.src='/games/tug3d/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ကျား vs မ လွ⁠န်⁠ဆွဲ​ပွဲ</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="regions" aria-pressed="false" title="တိုင်း / ပြည်နယ် အမည်ရေးပြီး မြေပုံပေါ်မှာ ကိုယ့်ဒေသကို အားပေးပါ"><span class="im"><img src="/posters/regions.jpg?v=2" onerror="this.onerror=null;this.src='/posters/regions.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">မြ⁠န်⁠မာ​ဒေ⁠သ အ⁠မှ⁠တ်​ပြို⁠င်⁠ပွဲ</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="horse" aria-pressed="false" title="1-4 ရေး မြင်းရွေး၊ Like နဲ့ ပြေး — အနိုင်ရ မြင်းအသင်း MVP"><span class="im"><img src="/posters/horse.jpg?v=2" onerror="this.onerror=null;this.src='/games/horse/track_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ</span></button><button class="tile " data-s="boat" aria-pressed="false" title="ခြေထောက်လှော် လှေ 4 စင်း — 1-4 ရေး လှေရွေး၊ Like နဲ့ လှော်"><span class="im"><img src="/posters/boat.jpg?v=2" onerror="this.onerror=null;this.src='/games/boat/lake_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">အ⁠င်း​လေး လှေ⁠ပြို⁠င်​ပွဲ</span></button></div></section><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-users"></use></svg><h3>အ⁠တူ​တို⁠က်</h3><span class="n">2 ခု</span></div><p class="d">ကြ⁠ည့်⁠သူ​အား⁠လုံး တ⁠စ်​ဖွဲ့​တ⁠ည်း ပူး⁠ပေါ⁠င်း​ပြီး က⁠စား​ကြ။</p><div class="grid"><button class="tile " data-s="boss" aria-pressed="false" title="Like = မြား၊ Gift = မီးလုံး / မိုးကြိုး — အထိအများဆုံး MVP"><span class="im"><img src="/posters/boss.jpg?v=2" onerror="this.onerror=null;this.src='/games/boss/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ဘီ⁠လူး တို⁠က်⁠ပွဲ</span></button><button class="tile " data-s="pet" aria-pressed="false" title="Like = အစာ၊ Gift = ကြီးထွား — ဥ → ပေါက်စ → ဒေါင်းပျို → ဒေါင်းမင်း → ရွှေဒေါင်း"><span class="im"><img src="/posters/pet.jpg?v=2" onerror="this.onerror=null;this.src='/games/pet/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ရွှေ​ဒေါ⁠င်း မွေး⁠မြူ⁠ရေး</span></button></div></section><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-mountain"></use></svg><h3>Host က⁠စား</h3><span class="n">1 ခု</span></div><p class="d">Host ကို⁠ယ်⁠တို⁠င် က⁠စား၊ ကြ⁠ည့်⁠သူ​တွေ​က ကူ⁠မ​လား နှော⁠င့်⁠ယှ⁠က်​မ​လား။</p><div class="grid"><button class="tile " data-s="popa" aria-pressed="false" title="Host ကိုယ်တိုင် တက် (Dashboard CLIMB) — Like = ကူ၊ = မျောက်လွှတ် ဖျက်"><span class="im"><img src="/posters/popa.jpg?v=2" onerror="this.onerror=null;this.src='/games/popa/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ပု⁠ပ္ပား​တော⁠င် တ⁠က်​ပွဲ</span></button></div></section><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-help"></use></svg><h3>ဉာ⁠ဏ်​စ⁠မ်း</h3><span class="n">2 ခု</span></div><p class="d">Comment မှာ အ⁠ဖြေ​ရေး။ စ⁠ကား⁠ပြော live တွေ​အ⁠တွ⁠က် ကော⁠င်း​တ⁠ယ်။</p><div class="grid"><button class="tile " data-s="quiz" aria-pressed="false" title="A/B/C/D ရေးပြီး ဖြေ — မှန်ရင် အမှတ်၊ အမြန်ဆုံး ဆုကြေး"><span class="im"><img src="/posters/quiz.jpg?v=2" onerror="this.onerror=null;this.src='/games/quiz/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ဉာ⁠ဏ်​စ⁠မ်း မေး⁠ခွ⁠န်း</span></button><button class="tile " data-s="guess" aria-pressed="false" title="1-100 ကြား ရေး — ပိုကြီး/ပိုငယ် ပြမယ်၊ မှန်တဲ့သူ အနိုင်"><span class="im"><img src="/posters/guess.jpg?v=2" onerror="this.onerror=null;this.src='/games/quiz/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">နံ⁠ပါ⁠တ် ခ⁠န့်⁠မှ⁠န်း​ပွဲ</span></button></div></section><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-sparkle"></use></svg><h3>ပျော်​စ⁠ရာ</h3><span class="n">3 ခု</span></div><p class="d">အ⁠နို⁠င်​အ⁠ရှုံး မ​ရှိ၊ ပွဲ​ကြား ပျော်​စ⁠ရာ။</p><div class="grid"><button class="tile " data-s="djtruck" aria-pressed="false" title="Comment / Join / Like လုပ်ပြီး DJ ကားကြီးပေါ် တက်ကမယ် · ကမယ် / dance = အကပြောင်း · ရေ / water = သင်္ကြန်ရေပက် · Like = HYPE ပြည့်ရင် DROP! · 1+ ပန်းကြဲ · 5+ မီးတုတ်အက · 30+ VIP 2 မိနစ် · 99+ DJ 45 စက္ကန့် + သီချင်းကျော် · 299+ မဟာပါတီ 10 စက္ကန့် — ပွဲမနားဘဲ ဆက်ကမယ်"><span class="im"><img src="/posters/djtruck.jpg?v=2" onerror="this.onerror=null;this.src='/games/djtruck/thumb.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">DJ ကား​ကြီး 3D</span><span class="mt"><em>အ⁠သ⁠စ်</em></span></button><button class="tile " data-s="thingyan" aria-pressed="false" title="Comment ရေးရင် လမ်းထဲ ဝင်က၊ Gift ပို့ရင် မဏ္ဍပ်က ရေပက် — ကြီးရင် မီးသတ်ကား"><span class="im"><img src="/posters/thingyan.jpg?v=2" onerror="this.onerror=null;this.src='/games/thingyan/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">သ⁠င်္ကြ⁠န် ရေ⁠က⁠စား​ပွဲ</span></button><button class="tile " data-s="penalty" aria-pressed="false" title="Gift တစ်ခု = Penalty တစ်ချက် — ကြီးရင် မီးလုံး / ရွှေဘောလုံး GOAL"><span class="im"><img src="/posters/penalty.jpg?v=2" onerror="this.onerror=null;this.src='/games/penalty/bg_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ပ⁠င်​န⁠ယ်​တီ က⁠န်​ပွဲ</span></button></div></section><section class="cat"><div class="hd"><svg class="ic "><use href="/site/icons.svg#i-pagoda"></use></svg><h3>ဘု⁠ရား</h3><span class="n">7 ခု</span></div><p class="d">ဘု⁠ရား⁠ဖူး၊ ကု⁠သို⁠လ်​ပြု live တွေ​အ⁠တွ⁠က် scene များ။ ပ⁠န်း၊ ဆီ⁠မီး၊ ဆွ⁠မ်း လှူ။</p><div class="grid"><button class="tile " data-s="lake" aria-pressed="false" title="ပန်း၊ ရေချမ်း၊ ဆီမီး၊ ဆွမ်း၊ ကန်တော့ပွဲ ပူဇော်။ နေ့/ညနေ/ည အလိုလိုပြောင်း"><span class="im"><img src="/posters/lake.jpg?v=2" onerror="this.onerror=null;this.src='/assets_photo/hall.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ရေ⁠က⁠န်​ဘု⁠ရား</span></button><button class="tile " data-s="goldenrock" aria-pressed="false" title="Gift တိုင်း ရွှေဆိုင်းတွေ ကျောက်ဆိုင်ပေါ် ပျံကပ်ပြီး ပိုပို တောက်ပလာ"><span class="im"><img src="/posters/goldenrock.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/goldenrock/hall_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ရွှေ​ကျော⁠က်​ဆို⁠င်</span></button><button class="tile " data-s="bagan" aria-pressed="false" title="Gift တိုင်း လှူသူနာမည်နဲ့ မီးပုံပျံ ကောင်းကင်ထဲ တက်သွား"><span class="im"><img src="/posters/bagan.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/bagan/hall_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ပု​ဂံ နေ⁠ဝ⁠င်​ချိ⁠န်</span></button><button class="tile " data-s="lights" aria-pressed="false" title="Gift တိုင်း ရင်ပြင်ပေါ် ဆီမီးတွေ တစ်စင်းပြီးတစ်စင်း ထွန်းလာ"><span class="im"><img src="/posters/lights.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/lights/hall_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">သီ⁠တ⁠င်း⁠ကျွ⁠တ် မီး⁠ထွ⁠န်း⁠ပွဲ</span></button><button class="tile " data-s="shrine" aria-pressed="false" title="ရွှေဆိုင်း ကပ်လှူ၊ ခေါင်းလောင်းထိုး၊ ရွှေရောင် တောက်ပ"><span class="im"><img src="/posters/shrine.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/shrine/hall_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော်</span></button><button class="tile " data-s="lantern" aria-pressed="false" title="Gift တိုင်း နာမည်ပါတဲ့ မီးပုံး ကောင်းကင်ထဲ လွင့်တက်"><span class="im"><img src="/posters/lantern.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/lantern/hall_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">တ⁠န်⁠ဆော⁠င်⁠တို⁠င် မီး⁠ပုံး⁠ပျံ</span></button><button class="tile " data-s="monastery" aria-pressed="false" title="သင်္ကန်း၊ ဆွမ်း ကပ်လှူ — ကထိန်ရာသီအတွက်"><span class="im"><img src="/posters/monastery.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/monastery/hall_9x16.jpg'" alt="" loading="lazy" decoding="async"></span><span class="nm">ကျွ⁠န်း​ဘု⁠န်း⁠ကြီး⁠ကျော⁠င်း</span></button></div></section></div>
+  </main>
+
+  <!-- RIGHT: live controls, then what is happening on Alpha Live -->
+  <aside class="col right" aria-label="Live">
+    <section class="grp">
+      <div class="seg" role="tablist"><button data-rt="pad" class="on"><svg class="ic sm"><use href="/site/icons.svg#i-volume"></use></svg>အ⁠သံ</button><button data-rt="test"><svg class="ic sm"><use href="/site/icons.svg#i-flask"></use></svg>စ⁠မ်း⁠သ⁠ပ်</button><button data-rt="host"><svg class="ic sm"><use href="/site/icons.svg#i-mountain"></use></svg>Host</button></div>
+      <div id="rt-pad"><div class="pad" id="pad"><button data-sfx="laugh" style="--c:#f59e0b">ရ⁠ယ်​သံ</button><button data-sfx="applause" style="--c:#10b981">လ⁠က်⁠ခု⁠ပ်</button><button data-sfx="airhorn" style="--c:#ef4444">Air horn</button><button data-sfx="wow" style="--c:#8b5cf6">ဝိုး</button><button data-sfx="boo" style="--c:#64748b">Boo</button><button data-sfx="fail" style="--c:#f97316">ရှုံး​ပြီ</button><button data-sfx="boing" style="--c:#ec4899">Boing</button><button data-sfx="gong" style="--c:#eab308">မော⁠င်း</button><button data-sfx="correct" style="--c:#22c55e">မှ⁠န်​တ⁠ယ်</button><button data-sfx="wrong" style="--c:#f43f5e">မှား​တ⁠ယ်</button><button data-sfx="tick" style="--c:#0ea5e9">နာ⁠ရီ​သံ</button><button data-sfx="gallop" style="--c:#a16207">မြ⁠င်း⁠ခွာ</button></div></div>
+      <div id="rt-test" class="hide"><p class="rtp">စ⁠မ်း⁠သ⁠ပ်​ချ⁠က်​တွေ​ကို သီး⁠သ⁠န့် Preview မှာ ကြ⁠ည့်⁠ပါ။</p><div class="tests" id="tests"><button data-t="join" class="">ဝ⁠င်​လာ</button><button data-t="chat1" class="">Comment "1"</button><button data-t="chat2" class="">Comment "2"</button><button data-t="chatA" class="">Comment "A"</button><button data-t="chat50" class="">Comment "50"</button><button data-t="monkey" class="">Comment မျော⁠က်</button><button data-t="like" class="">Like ×20</button><button data-t="follow" class="">Follow</button><button data-t="share" class="">Share</button><button data-t="reset" class="wide">ယ⁠နေ့ စာ⁠ရ⁠င်း ရှ⁠င်း​မ⁠ယ်</button></div>
+        <div class="gh" style="margin:14px 0 8px">Gift (တ​က⁠ယ့် gift နာ⁠မ⁠ည်​နဲ့)</div><div class="tests" id="giftTests"><button data-g="Rose" data-d="1">Rose · 1💎</button><button data-g="Finger Heart" data-d="5">Finger Heart · 5💎</button><button data-g="Rosa" data-d="10">Rosa · 10💎</button><button data-g="Perfume" data-d="20">Perfume · 20💎</button><button data-g="Doughnut" data-d="30">Doughnut · 30💎</button><button data-g="Confetti" data-d="100">Confetti · 100💎</button><button data-g="Sunglasses" data-d="199">Sunglasses · 199💎</button><button data-g="Boxing Gloves" data-d="299">Boxing Gloves · 299💎</button><button data-g="Money Gun" data-d="500">Money Gun · 500💎</button><button data-g="Galaxy" data-d="1000">Galaxy · 1000💎</button></div>
+        <div class="gh" style="margin:14px 0 8px">စိ⁠တ်⁠ကြို⁠က် စ⁠မ်း​ရ⁠န်</div>
+        <div class="row" style="margin-bottom:6px"><input id="tCoins" type="number" min="1" value="1000" aria-label="Gift coins" style="flex:1"><button class="btn btn-primary sm" id="tCoinsGo">Gift ပို့</button></div>
+        <div class="row" style="margin-bottom:6px"><input id="tCount" type="number" min="1" max="10" value="1" aria-label="ဘယ်နှခု" style="flex:1"><span class="hint" style="margin:0;flex:2">ခု (တ⁠စ်⁠ပြို⁠င်⁠န⁠က်)</span></div>
+        <div class="row" style="margin-bottom:6px"><input id="tSide" placeholder="ပို့သူ နာမည် (ဗလာ = random)" aria-label="ပို့သူ နာမည်" style="flex:1"></div>
+        <div class="row"><input id="tText" placeholder="Comment: fight / u / k / 1 / 2" aria-label="Comment" style="flex:1"><button class="btn btn-quiet sm" id="tTextGo">Comment ပို့</button></div>
+      </div>
+      <div id="rt-host" class="hide"><p class="rtp">"ပု⁠ပ္ပား​တော⁠င် တ⁠က်​ပွဲ" မှာ ကို⁠ယ်⁠တို⁠င် တ⁠က်​ရ⁠န်။ Space bar နှိ⁠ပ်​လ⁠ည်း ရ​ပါ​တ⁠ယ်။</p><button class="btn btn-primary climb" id="climb"><svg class="ic lg"><use href="/site/icons.svg#i-arrowup"></use></svg>တ⁠က်​မ⁠ယ်</button></div>
+    </section>
+    <section class="grp">
+      <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-signal"></use></svg>အ⁠ခု Live နေ​သူ<span class="aside" id="liveCnt">1</span></div>
+      <div class="list" id="liveList"><div class="cr"><div class="av" style="background:#e5484d">M</div>
+    <div class="nm"><b>@mhein070</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · 24 မိ⁠န⁠စ်</small></div><span class="vw"><svg class="ic sm"><use href="/site/icons.svg#i-eye"></use></svg>2</span></div></div>
+    </section>
+    <section class="grp" id="rankBox">
+      <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-flame"></use></svg>ဒီ​အ⁠ပ⁠တ် Alpha Live မှာ</div>
+      <div class="seg rkseg"><button data-rk="coins" class="on"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>ဝ⁠င်⁠ငွေ အ⁠များ​ဆုံး</button><button data-rk="minutes"><svg class="ic sm"><use href="/site/icons.svg#i-clock"></use></svg>က⁠စား​ချိ⁠န် အ⁠များ​ဆုံး</button></div>
+      <div id="rankList"><div class="rk" data-s="lethwei"><span class="n">1</span><img src="/thumbs/lethwei.jpg?v=2" onerror="this.onerror=null;this.src='/games/lethwei/thumb.jpg'" alt="" loading="lazy"><div class="nm"><b>မြ⁠န်⁠မာ လ⁠က်​ဝှေ့ 3D</b><small>အ⁠သ⁠င်း​ခွဲ · Live 74 ယော⁠က်</small></div>
+      <span class="val"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1,133</span></div><div class="rk" data-s="derby"><span class="n">2</span><img src="/thumbs/derby.jpg?v=2" onerror="this.onerror=null;this.src='/games/derby/thumb.jpg'" alt="" loading="lazy"><div class="nm"><b>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D</b><small>အ⁠သ⁠င်း​ခွဲ · Live 41 ယော⁠က်</small></div>
+      <span class="val"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>346</span></div><div class="rk" data-s="shrine"><span class="n">3</span><img src="/thumbs/shrine.jpg?v=2" onerror="this.onerror=null;this.src='/scenes/shrine/hall_9x16.jpg'" alt="" loading="lazy"><div class="nm"><b>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော်</b><small>ဘု⁠ရား · Live 48 ယော⁠က်</small></div>
+      <span class="val"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>76</span></div><div class="rk" data-s="boysgirls"><span class="n">4</span><img src="/thumbs/boysgirls.jpg?v=2" onerror="this.onerror=null;this.src='/games/tug3d/thumb.jpg'" alt="" loading="lazy"><div class="nm"><b>ကျား vs မ လွ⁠န်⁠ဆွဲ​ပွဲ</b><small>အ⁠သ⁠င်း​ခွဲ · Live 51 ယော⁠က်</small></div>
+      <span class="val"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>48</span></div><div class="rk" data-s="race"><span class="n">5</span><img src="/thumbs/race.jpg?v=2" onerror="this.onerror=null;this.src='/games/race3d/thumb.jpg'" alt="" loading="lazy"><div class="nm"><b>မြ⁠န်⁠မာ ယာ⁠ဉ်​ပြို⁠င်⁠ပွဲ 3D</b><small>အ⁠သ⁠င်း​ခွဲ · Live 34 ယော⁠က်</small></div>
+      <span class="val"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>40</span></div></div>
+    </section>
+    <section class="grp">
+      <div class="gh"><svg class="ic"><use href="/site/icons.svg#i-gift"></use></svg>Gift အ⁠သ⁠စ်​များ</div>
+      <div id="giftTop"><div class="top1"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3851a489dea62b3a9fe99f61de5470ae~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><small>ယ⁠နေ့ အ⁠ကြီး​ဆုံး GIFT</small><b>Tiny Diny</b>
+    <div style="font-size:11.5px;color:var(--muted)">@snapcinemabyleo · ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D</div></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>10</span></div></div>
+      <div class="list" id="giftList" style="max-height:420px"><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @mhein070 · 8 မိ⁠န⁠စ်</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @mhein070 · 8 မိ⁠န⁠စ်</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @mhein070 · 8 မိ⁠န⁠စ်</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @mhein070 · 9 မိ⁠န⁠စ်</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @mhein070 · 9 မိ⁠န⁠စ်</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Finger Heart</b><small>ရှ⁠င်⁠သ⁠န်​ရေး ကျွ⁠န်း 3D · @cowpromax69 · 56 မိ⁠န⁠စ်</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>5</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @keykey521994 · 1 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/heartme_outfit/base_heartme_composition.png~tplv-resize:258:258.webp" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Heart Me</b><small>မ⁠ဟာ​မု⁠နိ ရွှေ​ဆော⁠င်​တော် · @keykey521994 · 1 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠န်⁠မာ လ⁠က်​ဝှေ့ 3D · @therecapmm · 1 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠န်⁠မာ လ⁠က်​ဝှေ့ 3D · @therecapmm · 1 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/heartme_outfit/base_heartme_composition.png~tplv-resize:258:258.webp" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Heart Me</b><small>ကျား vs မ လွ⁠န်⁠ဆွဲ​ပွဲ · @recapx30 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/heartme_outfit/base_heartme_composition.png~tplv-resize:258:258.webp" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Heart Me</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>GG ×2</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>2</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>GG</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D · @snapcinemabyleo · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/b0b440049293eda3417b84fc38509f9e.png~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>LIVE FEST 26</b><small>ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D · @snapcinemabyleo · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D · @snapcinemabyleo · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D · @snapcinemabyleo · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D · @snapcinemabyleo · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3851a489dea62b3a9fe99f61de5470ae~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Tiny Diny</b><small>ရွှေ​ဂေါ်⁠လီ ပြို⁠င်⁠ပွဲ 3D · @snapcinemabyleo · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>10</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Finger Heart</b><small>မြ⁠င်း⁠ပြို⁠င်⁠ပွဲ 3D · @mmrecap45 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>5</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>ဉာ⁠ဏ်​စ⁠မ်း မေး⁠ခွ⁠န်း · @mhein070 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div><div class="gf"><img class="gimg" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.png" alt="" onerror="this.outerHTML='&lt;span class=gph&gt;&lt;svg class=&quot;ic &quot;&gt;&lt;use href=&quot;/site/icons.svg#i-gift&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;'"><div class="nm"><b>Rose</b><small>ဉာ⁠ဏ်​စ⁠မ်း မေး⁠ခွ⁠န်း · @mhein070 · 2 နာ⁠ရီ</small></div><span class="coins"><svg class="ic sm"><use href="/site/icons.svg#i-gem"></use></svg>1</span></div></div>
+    </section>
+  </aside>
+</div>
+
+<nav class="bottom" aria-label="Dashboard">
+  <button data-bt="controls"><svg class="ic"><use href="/site/icons.svg#i-sliders"></use></svg>ချိ⁠န်​ညှိ</button>
+  <button data-bt="games" class="on"><svg class="ic"><use href="/site/icons.svg#i-gamepad"></use></svg>ဂိ⁠မ်း</button>
+  <button data-bt="live"><svg class="ic"><use href="/site/icons.svg#i-volume"></use></svg>Pad · Live</button>
+</nav>
+
+<div class="modal hide" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="box">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 id="loginTitle"><svg class="ic"><use href="/site/icons.svg#i-gift"></use></svg>အ⁠ခ⁠မဲ့ စ⁠မ်း​သုံး</h3><p class="s">TikTok username ထ⁠ည့်​ရုံ​ပါ​ပဲ။ တ⁠စ်​ရ⁠က် 30 မိ⁠န⁠စ် အ⁠ခ⁠မဲ့။</p></div><button class="x" data-close="" aria-label="ပိတ်မယ်"><svg class="ic"><use href="/site/icons.svg#i-x"></use></svg></button></div>
+    <div id="gStep" class="">
+      <div class="gacct on" id="gAcct"><img src="https://lh3.googleusercontent.com/a/ACg8ocKzDMGNdJfSDqsOnzLj15R7Boruf6F0jp7RhZvNHG8OBNzuCQ=s96-c" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span><b>htar htar</b><small>htarh2019@gmail.com</small></span></div>
+      <div id="gBtn" class="gbtn hide"></div>
+      <div class="err" id="gErr"></div>
+      <p class="s gnote">Google နဲ့ ဝ⁠င်​ထား​ရ⁠င် သ⁠င့် key ကို တ⁠ခြား​လူ ယူ​သုံး​လို့ မ​ရ​တော့​ပါ​ဘူး။ Password မ​လို​ပါ။</p>
+    </div>
+    <div id="formsStep">
+    <input id="freeUser" placeholder="@yourtiktok" autocomplete="off" aria-label="TikTok username">
+    <button class="btn btn-primary block" id="freeGo" style="margin-top:10px">အ⁠ခ⁠မဲ့ စ​မ⁠ယ်</button>
+    <div class="err" id="freeErr"></div>
+    <div class="or">or</div>
+    <h3><svg class="ic"><use href="/site/icons.svg#i-key"></use></svg>License key</h3><p class="s">ဝ⁠ယ်​ထား​တဲ့ key ကို ထ⁠ည့်​ပါ</p>
+    <input id="key" placeholder="PL-XXXX-XXXX-XXXX" autocomplete="off" aria-label="License key">
+    <button class="btn btn-quiet block" id="go" style="margin-top:10px">ဝ⁠င်​မ⁠ယ်</button>
+    <div class="err" id="err"></div>
+    <p class="s" style="margin-top:14px">Key မ​ရှိ​သေး​ဘူး​လား? <a href="/buy">Pro ဝ⁠ယ်​ရ⁠န်</a></p>
+    </div>
+    <p class="s legal">ဆ⁠က်​သုံး​ခြ⁠င်း​ဖြ⁠င့် <a href="/terms">စ⁠ည်း⁠က⁠မ်း​ချ⁠က်</a> နဲ့ <a href="/privacy">ကို⁠ယ်​ရေး​အ⁠ချ⁠က်⁠အ⁠လ⁠က် မူ​ဝါ⁠ဒ</a> ကို သ⁠ဘော⁠တူ​ပါ​တ⁠ယ်။</p>
+  </div>
+</div>
+<div class="modal hide" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+  <div class="box">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 id="setupTitle"><svg class="ic"><use href="/site/icons.svg#i-link"></use></svg>Setup · Overlay link</h3><p class="s">TikTok LIVE Studio → Add source → <b>Link</b> (OBS → Browser source)။ Width 1080 / Height 1920။ တ⁠စ်⁠ခါ​ပဲ ထ⁠ည့်​ရ​ပါ​တ⁠ယ်၊ ဂိ⁠မ်း​ပြော⁠င်း​တာ ဒီ​က​နေ။</p></div><button class="x" data-close="" aria-label="ပိတ်မယ်"><svg class="ic"><use href="/site/icons.svg#i-x"></use></svg></button></div>
+    <label class="l" for="l1">9:16 (LIVE Studio)</label><div class="copyrow"><input id="l1" readonly=""><button class="btn btn-primary" data-copy="l1" aria-label="9:16 link ကို copy"><svg class="ic sm"><use href="/site/icons.svg#i-copy"></use></svg>Copy</button></div>
+    <label class="l" for="l2">16:9 (OBS ဘေး⁠တို⁠က်)</label><div class="copyrow"><input id="l2" readonly=""><button class="btn btn-quiet" data-copy="l2" aria-label="16:9 link ကို copy"><svg class="ic sm"><use href="/site/icons.svg#i-copy"></use></svg>Copy</button></div>
+    <label class="l" for="mykey">License key</label><div class="copyrow"><input id="mykey" readonly=""><button class="btn btn-quiet" data-copy="mykey" aria-label="License key ကို copy"><svg class="ic sm"><use href="/site/icons.svg#i-copy"></use></svg>Copy</button></div>
+  </div>
+</div>
+<dialog id="studioDialog" aria-labelledby="studioTitle">
+  <header class="studio-head">
+    <div><h2 id="studioTitle">Studio Preview</h2><p id="studioSceneLabel"></p></div>
+    <form method="dialog"><button class="btn btn-quiet sm" aria-label="Preview ပိတ်မယ်">ပိ⁠တ်​မ⁠ယ်</button></form>
+  </header>
+  <div class="studio-body">
+    <section class="studio-preview" aria-label="လွှင့်မယ့်မြင်ကွင်း">
+      <div class="row">
+        <select id="studioRatio" aria-label="Preview အချိုး"><option value="9x16">9:16 ဒေါင်လိုက်</option><option value="16x9">16:9 ဘေးတိုက်</option></select>
+        <button class="btn btn-quiet sm" id="studioSafeArea" aria-pressed="false">Safe area</button>
+      </div>
+      <div class="studio-screen" id="studioScreen">
+        <iframe id="studioFrame" title="သီးသန့် overlay preview" allow="autoplay; camera" src="about:blank"></iframe>
+        <div class="safe-edge" id="studioSafeEdge" hidden=""><span>Caption safe area</span><i aria-hidden="true"></i></div>
+      </div>
+      <p class="hint" id="studioPreviewStatus" role="status">Preview ဖွ⁠င့်​နေ​ပါ​တ⁠ယ်…</p>
+      <div class="studio-tests">
+        <button class="btn btn-quiet sm" data-preview="join">Join</button>
+        <button class="btn btn-quiet sm" data-preview="gift">Gift</button>
+        <button class="btn btn-quiet sm" data-preview="like">Like</button>
+        <button class="btn btn-quiet sm" data-preview="sound">အ⁠သံ​စ⁠မ်း</button>
+        <button class="btn btn-quiet sm" id="studioSoundConfirmed" hidden="">အ⁠သံ ကြား​ရ​ပြီ</button>
+        <button class="btn btn-quiet sm" data-preview="resetStats">Reset</button>
+      </div>
+      <div class="studio-sim">
+        <select id="studioSimSpeed" aria-label="Simulator အရှိန်"><option value="calm">အေးဆေး</option><option value="normal" selected="">ပုံမှန်</option><option value="hype">စည်ကား</option></select>
+        <button class="btn btn-primary sm" id="studioSim" aria-pressed="false">Live Simulator စ​မ⁠ယ်</button>
+      </div>
+      <p class="hint" id="studioSimStat" hidden=""></p>
+      <div class="row" style="margin-top:8px">
+        <input id="studioTestWord" maxlength="40" aria-label="စမ်းမယ့် Comment" placeholder="ဥပမာ ပန်း">
+        <button class="btn btn-quiet sm" data-preview="chat">Comment</button>
+      </div>
+    </section>
+    <div class="studio-form">
+      <label class="sw studio-advanced"><input id="studioAdvanced" type="checkbox"> အ⁠ဆ⁠င့်​မြ⁠င့် setting ပြ​မ⁠ယ်</label>
+      <div class="studio-tabs" role="group" aria-label="Studio settings">
+        <button class="btn btn-quiet sm on" data-studio-tab="rules" aria-pressed="true">ဂိ⁠မ်း</button>
+        <button class="btn btn-quiet sm" data-studio-tab="audio" aria-pressed="false">အ⁠သံ</button>
+        <button class="btn btn-quiet sm" data-studio-tab="style" aria-pressed="false">ပုံ⁠စံ</button>
+        <button class="btn btn-quiet sm" data-studio-tab="live" aria-pressed="false">Live</button>
+      </div>
+      <section data-studio-pane="rules">
+        <h3 class="studio-section-title">ဂိ⁠မ်း</h3>
+        <fieldset id="studioShowField"><legend>Overlay ပြ⁠သ​မှု</legend>
+          <label class="sw"><input id="studioSafe" type="checkbox"> <span>TikTok လုံ⁠ခြုံ mode<small style="display:block;opacity:.65;font-size:11.5px">Gift အ⁠လို⁠လို မ​တော⁠င်း</small></span></label>
+          <label class="sw"><input id="studioBoard" type="checkbox"> ထိ⁠ပ်​ဆုံး စာ⁠ရ⁠င်း</label>
+        </fieldset>
+        <fieldset id="studioFxField"><legend>Like / Gift Effects</legend>
+          <div class="studio-toggle-grid">
+            <label class="sw"><input id="studioFxLike" type="checkbox"> Like ပ⁠န်း​ရေ⁠ပ⁠န်း</label>
+            <label class="sw"><input id="studioFxGift" type="checkbox"> Gift မီး⁠ပ⁠န်း</label>
+            <label class="sw"><input id="studioFxShare" type="checkbox"> Share လေ⁠ယာ⁠ဉ်</label>
+            <label class="sw"><input id="studioFxFollow" type="checkbox"> Follow ပူ⁠ဖော⁠င်း</label>
+          </div>
+        </fieldset>
+        <fieldset id="studioGuideField"><legend>ကြ⁠ည့်⁠သူ လ⁠မ်း⁠ညွှ⁠န်</legend>
+          <div class="row"><label class="sw"><input id="studioCommentGuide" type="checkbox"> Comment/Join</label><label class="sw"><input id="studioGiftGuide" type="checkbox"> Gift</label></div>
+          <div class="studio-grid studio-ranges">
+            <label>ဘ⁠ယ် / ညာ <input id="studioGuideX" type="range" min="20" max="80"></label>
+            <label>အ⁠ပေါ် / အော⁠က် <input id="studioGuideY" type="range" min="16" max="68"></label>
+            <label>အ⁠ရွ⁠ယ် <input id="studioGuideSize" type="range" min="75" max="140"></label>
+          </div>
+          <p id="studioGuideHint" class="hint"></p>
+        </fieldset>
+        <fieldset id="studioRulesField" data-adv="rules"><legend>Comment နဲ့ Gift actions</legend>
+          <div class="row"><label class="sw"><input id="studioComments" type="checkbox"> Comment</label><label class="sw"><input id="studioGifts" type="checkbox"> Gift</label><label class="sw"><input id="studioJoinBow" type="checkbox"> Join → ဦး⁠ချ</label></div>
+          <div id="studioRules">
+    <div class="studio-grid"><label for="studioWord-bow">ဦး⁠ချ</label>
+      <input id="studioWord-bow" aria-label="ဦးချ Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-bow" list="studioGiftOptions" aria-label="ဦးချ Gift" maxlength="40" placeholder="Gift">
+    </div>
+    <div class="studio-grid"><label for="studioWord-flower">ပ⁠န်း​လှူ</label>
+      <input id="studioWord-flower" aria-label="ပန်းလှူ Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-flower" list="studioGiftOptions" aria-label="ပန်းလှူ Gift" maxlength="40" placeholder="Gift">
+    </div>
+    <div class="studio-grid"><label for="studioWord-water">ရေ⁠ချ⁠မ်း​က⁠ပ်</label>
+      <input id="studioWord-water" aria-label="ရေချမ်းကပ် Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-water" list="studioGiftOptions" aria-label="ရေချမ်းကပ် Gift" maxlength="40" placeholder="Gift">
+    </div>
+    <div class="studio-grid"><label for="studioWord-candle">ဆီ⁠မီး​ပူ⁠ဇော်</label>
+      <input id="studioWord-candle" aria-label="ဆီမီးပူဇော် Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-candle" list="studioGiftOptions" aria-label="ဆီမီးပူဇော် Gift" maxlength="40" placeholder="Gift">
+    </div>
+    <div class="studio-grid"><label for="studioWord-alms">ဆွ⁠မ်း⁠က⁠ပ်</label>
+      <input id="studioWord-alms" aria-label="ဆွမ်းကပ် Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-alms" list="studioGiftOptions" aria-label="ဆွမ်းကပ် Gift" maxlength="40" placeholder="Gift">
+    </div>
+    <div class="studio-grid"><label for="studioWord-fruit">က⁠န်⁠တော့​ပွဲ</label>
+      <input id="studioWord-fruit" aria-label="ကန်တော့ပွဲ Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-fruit" list="studioGiftOptions" aria-label="ကန်တော့ပွဲ Gift" maxlength="40" placeholder="Gift">
+    </div>
+    <div class="studio-grid"><label for="studioWord-grand">အ⁠ထူး​ပူ⁠ဇော်</label>
+      <input id="studioWord-grand" aria-label="အထူးပူဇော် Comment" maxlength="32" placeholder="Comment">
+      <input id="studioGift-grand" list="studioGiftOptions" aria-label="အထူးပူဇော် Gift" maxlength="40" placeholder="Gift">
+    </div></div>
+          <label class="l" for="studioCooldown">တ⁠စ်​ယော⁠က်​ချ⁠င်း Comment ကြား​ချိ⁠န် (စ⁠က္က⁠န့်)</label><input id="studioCooldown" type="number" min="2" max="60" step="1">
+          <datalist id="studioGiftOptions"><option value="Rose" label="🌹 1 coins"></option><option value="Finger Heart" label="🫰 5 coins"></option><option value="Rosa" label="🌸 10 coins"></option><option value="Perfume" label="🧴 20 coins"></option><option value="Doughnut" label="🍩 30 coins"></option><option value="Confetti" label="🎊 100 coins"></option><option value="Sunglasses" label="🕶 199 coins"></option><option value="Boxing Gloves" label="🥊 299 coins"></option><option value="Money Gun" label="💎 500 coins"></option><option value="Galaxy" label="🌌 1000 coins"></option></datalist>
+        </fieldset>
+        <fieldset id="studioIdleField" data-adv="idle"><legend>Auto Scene</legend>
+          <label class="sw"><input id="studioIdle" type="checkbox"> တုံ့⁠ပြ⁠န်⁠မှု န⁠ည်း​ချိ⁠န်​မှာ ဆီ⁠မီး၊ ပ⁠န်း​နဲ့ ဇာ⁠တ်⁠ကော⁠င် လှု⁠ပ်⁠ရှား⁠မှု ပြ​မ⁠ယ်</label>
+          <label class="l" for="studioIdleInterval">လှု⁠ပ်⁠ရှား⁠မှု​ကြား​ချိ⁠န် (စ⁠က္က⁠န့်)</label><input id="studioIdleInterval" type="number" min="8" max="60">
+        </fieldset>
+        <fieldset id="studioGameRulesNote" data-adv="gameRules" hidden=""><legend>ဂိ⁠မ်း​အ⁠လို⁠က် စ⁠မ်း⁠သ⁠ပ်​ရ⁠န်</legend>
+          <div class="studio-tests" id="studioGameTests"></div>
+        </fieldset>
+        <fieldset id="studioGameRulesField" data-adv="gameRules" hidden=""><legend>ဂိ⁠မ်း Event rules</legend>
+          <p class="hint">လို⁠ချ⁠င်​တဲ့ Event ကို action တ⁠စ်​ခု​နဲ့ ချိ⁠တ်​ပါ။ ကျ⁠န်​တဲ့ Event တွေ​က ဂိ⁠မ်း​မူ⁠လ​အ⁠တို⁠င်း အ⁠လု⁠ပ်​လု⁠ပ်​ပါ​မ⁠ယ်။</p>
+          <div id="studioGameRules"></div>
+          <button class="btn btn-quiet sm" id="studioAddRule">Rule ထ⁠ည့်​မ⁠ယ်</button>
+        </fieldset>
+      </section>
+      <section data-studio-pane="audio" hidden="">
+        <h3 class="studio-section-title">အ⁠သံ</h3>
+        <fieldset data-adv="playlist"><legend>Playlist</legend>
+          <label class="l" for="studioUpload">MP3 ထ⁠ည့်​မ⁠ယ် · 8 ပု⁠ဒ်​အ⁠ထိ · တ⁠စ်​ပု⁠ဒ် 48 MB</label>
+          <input id="studioUpload" type="file" accept=".mp3,audio/mpeg" multiple="">
+          <div id="studioTracks"></div>
+          <audio id="studioTrackPreview" controls="" preload="none" hidden=""></audio>
+          <div class="row"><label class="sw"><input id="studioBgm" type="checkbox"> Playlist / BGM</label><label class="sw"><input id="studioLoop" type="checkbox"> အ⁠စ⁠က ပြ⁠န်⁠ဖွ⁠င့်</label></div>
+          <label class="l" for="studioVolume">Playlist / BGM အ⁠သံ</label><input id="studioVolume" type="range" min="0" max="1" step="0.05">
+        </fieldset>
+        <fieldset><legend>နော⁠က်⁠ခံ​အ⁠သံ​နဲ့ Effects</legend>
+          <label class="sw"><input id="studioAmbient" type="checkbox"> နော⁠က်⁠ခံ​အ⁠သံ ဖွ⁠င့်​မ⁠ယ်</label>
+          <div data-adv="audioDetails">
+          <label class="studio-field">နော⁠က်⁠ခံ​အ⁠သံ <select id="studioAmbientTrack"></select></label>
+          <label class="l" for="studioAmbientVolume">နော⁠က်⁠ခံ​အ⁠သံ အ⁠တိုး​အ⁠ကျ⁠ယ်</label><input id="studioAmbientVolume" type="range" min="0" max="1" step="0.05">
+          <label class="l" for="studioSfxVolume">Effects အ⁠သံ​အ⁠တိုး​အ⁠ကျ⁠ယ်</label><input id="studioSfxVolume" type="range" min="0" max="1" step="0.05">
+          </div>
+        </fieldset>
+      </section>
+      <section data-studio-pane="pads" data-adv="pads" hidden="">
+        <h3 class="studio-section-title">DJ Pad</h3><div id="padsUI" class="dp-ui"></div></section>
+      <section data-studio-pane="caption" hidden="">
+        <h3 class="studio-section-title">စာ⁠တ⁠န်း</h3>
+        <fieldset><legend>Live စာ⁠တ⁠န်း</legend>
+          <label class="sw"><input id="studioCaptionEnabled" type="checkbox"> စာ⁠တ⁠န်း ပြ​မ⁠ယ်</label>
+          <label class="l" for="studioCaptionText">မြ⁠င်⁠ကွ⁠င်း​ပေါ်​မှာ ပြ​မ⁠ယ့်​စာ</label><textarea id="studioCaptionText" rows="3" maxlength="160" placeholder="တရားနာယူကြပါ"></textarea>
+          <div data-adv="caption">
+          <div class="studio-grid studio-ranges">
+            <label>ဘ⁠ယ် / ညာ <input id="studioCaptionX" type="range" min="20" max="80"></label>
+            <label>အ⁠ပေါ် / အော⁠က် <input id="studioCaptionY" type="range" min="15" max="80"></label>
+            <label>စာ​အ⁠ရွ⁠ယ် <input id="studioCaptionSize" type="range" min="75" max="150"></label>
+          </div>
+          <div class="row"><label class="sw">အ⁠ရော⁠င် <input id="studioCaptionColor" type="color"></label><label class="sw"><input id="studioCaptionBox" type="checkbox"> နော⁠က်⁠ခံ</label><label class="sw"><input id="studioCaptionFade" type="checkbox"> Fade</label></div>
+          </div>
+        </fieldset>
+      </section>
+      <section data-studio-pane="camera" hidden="">
+        <h3 class="studio-section-title">Camera</h3>
+        <fieldset><legend>Camera နေ⁠ရာ</legend>
+          <label class="sw"><input id="studioCameraOn" type="checkbox"> Camera နေ⁠ရာ ပြ​မ⁠ယ်</label>
+          <label class="l" for="studioCameraSource">က⁠င်⁠မ⁠ရာ</label>
+          <select id="studioCameraSource"><option value="device">ဒီစက်ရဲ့ ကင်မရာ (Website က တိုက်ရိုက် ဖွင့်မယ်)</option><option value="tiktok">LIVE Studio ကင်မရာ (ဘောင်ပဲ ပြမယ်)</option></select>
+          <div class="l" id="studioCameraPositionLabel">ဖ⁠န်⁠သား⁠ပြ⁠င် နေ⁠ရာ</div>
+          <input id="studioCameraPos" type="hidden" value="br">
+          <div class="al-pos camera-positions" role="group" aria-labelledby="studioCameraPositionLabel"><button type="button" class="btn btn-quiet sm" data-camera-pos="tl" aria-label="အပေါ် ဘယ်" aria-pressed="false"><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="1" y="1" width="30" height="38" rx="4"></rect><circle cx="9" cy="9" r="4"></circle></svg></button><button type="button" class="btn btn-quiet sm" data-camera-pos="tr" aria-label="အပေါ် ညာ" aria-pressed="false"><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="1" y="1" width="30" height="38" rx="4"></rect><circle cx="23" cy="9" r="4"></circle></svg></button><button type="button" class="btn btn-quiet sm" data-camera-pos="ml" aria-label="အလယ် ဘယ်" aria-pressed="false"><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="1" y="1" width="30" height="38" rx="4"></rect><circle cx="9" cy="20" r="4"></circle></svg></button><button type="button" class="btn btn-quiet sm" data-camera-pos="mr" aria-label="အလယ် ညာ" aria-pressed="false"><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="1" y="1" width="30" height="38" rx="4"></rect><circle cx="23" cy="20" r="4"></circle></svg></button><button type="button" class="btn btn-quiet sm" data-camera-pos="bl" aria-label="အောက် ဘယ်" aria-pressed="false"><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="1" y="1" width="30" height="38" rx="4"></rect><circle cx="9" cy="31" r="4"></circle></svg></button><button type="button" class="btn btn-quiet sm" data-camera-pos="br" aria-label="အောက် ညာ" aria-pressed="false"><svg viewBox="0 0 32 40" aria-hidden="true"><rect x="1" y="1" width="30" height="38" rx="4"></rect><circle cx="23" cy="31" r="4"></circle></svg></button></div>
+          <div data-adv="camera">
+          <label class="sw"><input id="studioCameraMirror" type="checkbox" checked=""> မှ⁠န်​လို ပြော⁠င်း​ပြ​မ⁠ယ် (Mirror)</label>
+          <label class="l" for="studioCameraShape">ဘော⁠င်​ပုံ⁠စံ</label>
+          <select id="studioCameraShape"><option value="circle">ဝိုင်း</option><option value="rounded">ထောင့်ဝိုင်း</option></select>
+          <label class="l" for="studioCameraSize">ဘော⁠င်​အ⁠ရွ⁠ယ် (%) <output id="studioCameraSizeValue">26%</output></label>
+          <input id="studioCameraSize" type="range" min="18" max="40" value="26">
+          <div class="studio-grid studio-ranges">
+            <label>ဘ⁠ယ် / ညာ ညှိ​မ⁠ယ် <input id="studioCameraX" type="range" min="-10" max="10" value="0"></label>
+            <label>အ⁠ပေါ် / အော⁠က် ညှိ​မ⁠ယ် <input id="studioCameraY" type="range" min="-10" max="10" value="0"></label>
+          </div>
+          <div class="l" id="studioCameraRingLabel">ဘော⁠င်​အ⁠ရော⁠င်</div><input id="studioCameraRing" type="hidden" value="lime">
+          <div class="al-colors camera-colors" role="group" aria-labelledby="studioCameraRingLabel"><button type="button" class="al-c" data-camera-ring="lime" style="--camera-swatch:#d1fe17" aria-label="Lime" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#ff4d4f" style="--camera-swatch:#ff4d4f" aria-label="Red" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#ff7a1a" style="--camera-swatch:#ff7a1a" aria-label="Orange" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#f5b400" style="--camera-swatch:#f5b400" aria-label="Gold" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#22c55e" style="--camera-swatch:#22c55e" aria-label="Green" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#14b8a6" style="--camera-swatch:#14b8a6" aria-label="Teal" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#3b82f6" style="--camera-swatch:#3b82f6" aria-label="Blue" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#ec4899" style="--camera-swatch:#ec4899" aria-label="Pink" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="#f43f5e" style="--camera-swatch:#f43f5e" aria-label="Rose" aria-pressed="false"></button><button type="button" class="al-c" data-camera-ring="rainbow" style="--camera-swatch:conic-gradient(#ff4d4f,#f5b400,#22c55e,#3b82f6,#ec4899,#ff4d4f)" aria-label="Rainbow" aria-pressed="false"></button></div>
+          <label class="sw"><input id="studioCameraName" type="checkbox" checked=""> @username ပြ​မ⁠ယ်</label>
+          <label class="l" for="studioCameraPlaceholder">က⁠င်⁠မ⁠ရာ​မ​ရှိ​ချိ⁠န် ပြ​မ⁠ယ့်​ပုံ</label>
+          <select id="studioCameraPlaceholder"><option value="mic">မိုက် animation</option><option value="avatar">Profile ပုံ</option><option value="none">ဘာမှမပြ</option></select>
+          </div>
+        </fieldset>
+        <fieldset data-adv="cameraHelp"><legend>က⁠င်⁠မ⁠ရာ ထ⁠ည့်​န⁠ည်း</legend>
+          <div class="camera-howto">
+            <div><strong>ဖု⁠န်း</strong><p>"ဒီ​စ⁠က်​ရဲ့ က⁠င်⁠မ⁠ရာ" ကို ရွေး​ပြီး Settings သိ⁠မ်း​ပါ။ Home Screen က Alpha Live ကို ဖွ⁠င့်​ရ⁠င် က⁠င်⁠မ⁠ရာ ခွ⁠င့်​တော⁠င်း​ပါ​မ⁠ယ် → <b>Allow</b> နှိ⁠ပ်​ပါ။ ရှေ့​က⁠င်⁠မ⁠ရာ​က ဘော⁠င်​ထဲ အ⁠လို⁠လို ပေါ်​ပြီး screen share နဲ့ TikTok ဆီ ပါ⁠သွား​ပါ​မ⁠ယ်</p></div>
+            <div><strong>ကွ⁠န်⁠ပျူ⁠တာ</strong><p>Chrome မှာ overlay link ဖွ⁠င့်​ရ⁠င် က⁠င်⁠မ⁠ရာ ပေါ်​ပါ​မ⁠ယ်။ LIVE Studio ထဲ​မှာ က⁠င်⁠မ⁠ရာ မ​ပေါ်​ရ⁠င် "LIVE Studio က⁠င်⁠မ⁠ရာ" ကို ရွေး​ပြီး <b>Add source → Camera</b> နဲ့ ဘော⁠င်​ထဲ ဆွဲ​ထ⁠ည့်​ပါ</p></div>
+          </div>
+          <p class="muted">လူ​ပါ​တဲ့ Live ကို TikTok က ပို​ပြ​ပါ​တ⁠ယ်</p>
+        </fieldset>
+      </section>
+      <section data-studio-pane="visuals" data-adv="visuals" hidden="">
+        <h3 class="studio-section-title">Effects</h3>
+        <fieldset><legend>အ⁠သံ လှို⁠င်း​ပုံ</legend>
+          <div class="row">
+            <label class="studio-field">ပုံ⁠စံ <select id="studioWaveform"><option value="off">ပိတ်ထား</option><option value="bar">အလယ်ဘား</option><option value="eq">အောက်ဘက် EQ</option><option value="radial">စက်ဝိုင်း</option><option value="wall">ဘေးဘက်ဘား</option></select></label>
+            <label class="studio-field">အ⁠ရော⁠င် <input id="studioVisualColor" type="color"></label>
+          </div>
+          <p class="hint">Playlist / BGM အ⁠သံ​ကို ဖွ⁠င့်​ထား​ချိ⁠န်​မှာ အ⁠သံ​နဲ့​အ⁠တူ လှု⁠ပ်⁠ရှား​ပါ​တ⁠ယ်။</p>
+        </fieldset>
+        <fieldset><legend>Like / Follow သ⁠တိ⁠ပေး⁠ချ⁠က်</legend>
+          <div class="row"><label class="sw"><input id="studioBadgeEnabled" type="checkbox"> သ⁠တိ⁠ပေး⁠ချ⁠က် ပြ​မ⁠ယ်</label><button class="btn btn-quiet sm" id="studioBadgeTest">Preview စ⁠မ်း</button></div>
+          <div class="studio-grid studio-ranges">
+            <label>ဘ⁠ယ် / ညာ <input id="studioBadgeX" type="range" min="20" max="80"></label>
+            <label>အ⁠ပေါ် / အော⁠က် <input id="studioBadgeY" type="range" min="16" max="85"></label>
+          </div>
+          <p class="hint">YouTube ကို ရွေး​ထား​ရ⁠င် Subscribe သ⁠တိ⁠ပေး⁠ချ⁠က် ပြ​မ⁠ယ်။</p>
+        </fieldset>
+        <fieldset><legend>မြ⁠င်⁠ကွ⁠င်း Effects</legend>
+          <div class="studio-toggle-grid">
+            <label class="sw"><input id="studioMist" type="checkbox"> မြူ</label>
+            <label class="sw"><input id="studioIncense" type="checkbox"> အ⁠မွှေး​တို⁠င် အ⁠ငွေ့</label>
+            <label class="sw"><input id="studioRays" type="checkbox"> အ⁠လ⁠င်း⁠တ⁠န်း</label>
+            <label class="sw"><input id="studioPetals" type="checkbox"> ပ⁠န်း​ဖ⁠တ်</label>
+          </div>
+          <label class="l" for="studioIntensity">Effects အား</label><input id="studioIntensity" type="range" min="10" max="100">
+          <label class="sw"><input id="studioLight" type="checkbox"> ဖု⁠န်း​အ⁠တွ⁠က် ပေါ့⁠ပါး mode</label>
+        </fieldset>
+      </section>
+      <section data-studio-pane="alerts" data-adv="alerts" hidden="">
+        <h3 class="studio-section-title">Alerts</h3><div id="alertsUI" class="al-ui"></div></section>
+      <section data-studio-pane="broadcast" hidden="">
+        <h3 class="studio-section-title">Live setup</h3>
+        <fieldset><legend>TikTok reach မ​ကျ⁠အော⁠င်</legend>
+          <p class="hint">TikTok က လူ​ရှိ​တဲ့ Live ကို ပို​ပြ​ပါ​တ⁠ယ်။ က⁠င်⁠မ⁠ရာ​ကို ထော⁠င့်​လေး​မှာ ထ⁠ည့်​ပါ ဒါ​မှ​မ⁠ဟု⁠တ် မို⁠က်​နဲ့ ပြော​ပါ — ကြ⁠ည့်⁠သူ နာ⁠မ⁠ည်⁠ခေါ်​ပြီး ကျေး⁠ဇူး⁠တ⁠င်​ပါ။ စ⁠က်​ပဲ ပြေး​နေ​တဲ့ Live တွေ​ကို TikTok က reach ချ​တ⁠တ်​ပါ​တ⁠ယ်။</p>
+          <label class="sw"><input id="studioLookVary" type="checkbox"> ကို⁠ယ်⁠ပို⁠င် ပုံ⁠စံ — အ⁠ရော⁠င်​နဲ့ က⁠င်⁠မ⁠ရာ​ကို ကို⁠ယ့်​အ​ကော⁠င့်​အ⁠လို⁠က် န⁠ည်း​န⁠ည်း ပြော⁠င်း​ပေး​မ⁠ယ်</label>
+          <label class="l" for="studioLookTitle">ဂိ⁠မ်း​ထဲ ပြ​မ⁠ယ့် ကို⁠ယ်⁠ပို⁠င် နာ⁠မ⁠ည်</label>
+          <input id="studioLookTitle" maxlength="30" autocomplete="off" placeholder="မထည့်ရင် @username ကို ပြမယ်">
+        </fieldset>
+        <fieldset><legend>Live chat ချိ⁠တ်⁠ဆ⁠က်​ရ⁠န်</legend>
+          <label class="studio-field" for="studioPlatform">Platform
+            <select id="studioPlatform"><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select>
+          </label>
+          <p class="hint" id="studioPlatformHint"></p>
+          <div id="studioYouTube" hidden="">
+            <label class="l" for="studioYouTubeLink">YouTube Live link / Video ID</label>
+            <input id="studioYouTubeLink" maxlength="240" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/live/…">
+          </div>
+        </fieldset>
+        <fieldset id="studioPhoneSetup"><legend>ဖု⁠န်း​နဲ့ Live စ​မ⁠ယ်</legend>
+          <p class="hint">ဖု⁠န်း​တ⁠စ်⁠လုံး​တ⁠ည်း​နဲ့ လွှ⁠င့်​ရ⁠င် full-screen overlay ကို ထု⁠တ်​ပါ။ Controls ကို Dashboard ဖွ⁠င့်​ထား​တဲ့ တ⁠ခြား​စ⁠က်​က​နေ သုံး​လို့​ရ​တ⁠ယ်။</p>
+          <ol class="studio-preflight">
+            <li><label><input type="checkbox" data-phone-step="setup"> 9:16 link နဲ့ အ⁠သံ​ကို အ​ရ⁠င်​စ⁠စ်​ပြီး​ပြီ</label></li>
+            <li><label><input type="checkbox" data-phone-step="capture"> TikTok → Mobile gaming → Portrait → Screen Broadcast စ​ပြီး​ပြီ</label></li>
+            <li><label><input type="checkbox" data-phone-step="return"> Countdown ပြီး​မှ full-screen overlay ကို ပြ⁠န်⁠ဖွ⁠င့်​ပြီး​ပြီ</label></li>
+            <li><label><input type="checkbox" data-phone-step="viewer"> တ⁠ခြား​ဖု⁠န်း​က​နေ စာ⁠တ⁠န်း၊ အ⁠သံ​နဲ့ chat မ​ဖုံး​တာ စ⁠စ်​ပြီး​ပြီ</label></li>
+          </ol>
+          <div class="studio-tests">
+            <a class="btn btn-quiet sm" id="studioCleanOverlay" href="/guide#phone" target="_blank" rel="noopener">9:16 Overlay ဖွ⁠င့်</a>
+            <a class="btn btn-quiet sm" id="studioViewerLink" target="_blank" rel="noopener noreferrer" hidden="">ကြ⁠ည့်⁠သူ​ဘ⁠က် ဖွ⁠င့်</a>
+            <a class="btn btn-quiet sm" href="/guide#phone">ဖု⁠န်း​လ⁠မ်း⁠ညွှ⁠န်</a>
+            <button class="btn btn-quiet sm" id="studioResetPhone">စ⁠စ်⁠ဆေး​မှု ပြ⁠န်​စ</button>
+          </div>
+        </fieldset>
+        <fieldset id="studioYouTubeSetup" hidden=""><legend>YouTube ထု⁠တ်​လွှ⁠င့်​ရ⁠န်</legend>
+          <p class="hint">OBS မှာ Browser source ထ⁠ည့်​ပြီး 1920 × 1080 သ⁠တ်⁠မှ⁠တ်​ပါ။ YouTube Studio မှာ Live စ​ပြီး chat ဖွ⁠င့်​ထား​ပါ။</p>
+          <div class="studio-tests">
+            <a class="btn btn-quiet sm" id="studioYouTubeOverlay" target="_blank" rel="noopener">16:9 Overlay ဖွ⁠င့်</a>
+            <a class="btn btn-quiet sm" id="studioYouTubeViewer" target="_blank" rel="noopener noreferrer" hidden="">ကြ⁠ည့်⁠သူ​ဘ⁠က် ဖွ⁠င့်</a>
+          </div>
+        </fieldset>
+        <fieldset><legend>ချိ⁠တ်⁠ဆ⁠က်​မှု အ⁠ခြေ⁠အ⁠နေ</legend><ol class="studio-preflight" id="studioConnectionChecks" aria-live="polite"></ol></fieldset>
+      </section>
+      <section data-studio-pane="host" hidden="">
+        <h3 class="studio-section-title">Live Control</h3>
+        <fieldset><legend>Live overlay အ⁠သံ​ထိ⁠န်း​ရ⁠န်</legend>
+          <p class="hint" id="studioLiveStatus" role="status"></p>
+          <div class="studio-tests">
+            <button class="btn btn-quiet sm" data-playback="play">Play</button>
+            <button class="btn btn-quiet sm" data-playback="pause">Pause</button>
+            <button class="btn btn-quiet sm" data-playback="restart">Restart</button>
+            <button class="btn btn-quiet sm" data-playback="prev">Previous</button>
+            <button class="btn btn-quiet sm" data-playback="next">Next</button>
+            <button class="btn btn-quiet sm" data-playback="mute">Mute</button>
+            <button class="btn btn-quiet sm" data-playback="unmute">Unmute</button>
+          </div>
+        </fieldset>
+        <fieldset data-adv="presets"><legend>Scene Presets</legend>
+          <p class="hint">မြ⁠င်⁠ကွ⁠င်း၊ အ⁠ချိုး၊ အ⁠သံ​နဲ့ စာ⁠တ⁠န်း​ကို တွဲ​ပြီး သိ⁠မ်း⁠ထား​နို⁠င်​ပါ​တ⁠ယ်။</p>
+          <div class="row"><input id="studioPresetName" placeholder="ဥပမာ ညနေ တရားနာ" aria-label="Preset အမည်" maxlength="48"><button class="btn btn-quiet sm" id="studioSavePreset">Preset သိ⁠မ်း</button></div>
+          <div class="studio-presets" id="studioPresets"></div>
+        </fieldset>
+      </section>
+      <p class="hint" data-studio-hint="audio" hidden="">DJ Pad — အ⁠ဆ⁠င့်​မြ⁠င့် ဖွ⁠င့်​ရ⁠င် ပေါ်​မ⁠ယ်</p>
+      <p class="hint" data-studio-hint="style" hidden="">Alerts / Effects စ​တာ​တွေ — အ⁠ဆ⁠င့်​မြ⁠င့် ဖွ⁠င့်​ရ⁠င် ပေါ်​မ⁠ယ်</p>
+    </div>
+  </div>
+  <footer class="studio-footer">
+    <div class="studio-state" id="studioSaveStatus" role="status"></div>
+    <button class="btn btn-primary" id="studioApply">Settings သိ⁠မ်း​မ⁠ယ်</button>
+  </footer>
+</dialog>
+<div class="toast" id="toast" role="status"><svg class="ic"><use href="/site/icons.svg#i-check"></use></svg><span id="toastTxt"></span></div>
+
+<script>
+const $ = (id) => document.getElementById(id), $$ = (q) => [...document.querySelectorAll(q)];
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const noEmoji = (t) => String(t || '').replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s*·\s*(?=·|$)/g, '').replace(/\s{2,}/g, ' ').trim();
+const ic = (n, c = '') => `<svg class="ic ${c}"><use href="/site/icons.svg#i-${n}"/></svg>`;
+let KEY = localStorage.getItem('pl_key') || '', ME = null, SCENES = {}, SCENE = '', CAT = 'all', RK = 'coins', WEEK = [];
+const toast = (t, ms = 1800) => { $('toastTxt').textContent = t; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), ms); };
+const api = async (path, body) => { try { const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); return [r.ok, await r.json().catch(() => ({}))]; } catch { return [false, { error: 'network' }]; } };
+const get = (path) => fetch(path).then(r => r.json()).catch(() => null);
+
+const CATS = {
+  player: { t: 'တစ်ယောက်ချင်း', i: 'flag', d: 'ကြည့်တဲ့သူ တစ်ယောက်ချင်း ကိုယ်ပိုင် ဇာတ်ကောင်နဲ့ ပြိုင်တယ်။ တစ်ယောက်ပဲ နိုင်မယ်။' },
+  team: { t: 'အသင်းခွဲ', i: 'swords', d: 'အသင်းရွေးပြီး ကိုယ့်အသင်းကို အားပေးကြ။ လူ မဟုတ်ဘဲ အသင်း နိုင်တယ်။' },
+  coop: { t: 'အတူတိုက်', i: 'users', d: 'ကြည့်သူအားလုံး တစ်ဖွဲ့တည်း ပူးပေါင်းပြီး ကစားကြ။' },
+  host: { t: 'Host ကစား', i: 'mountain', d: 'Host ကိုယ်တိုင် ကစား၊ ကြည့်သူတွေက ကူမလား နှောင့်ယှက်မလား။' },
+  quiz: { t: 'ဉာဏ်စမ်း', i: 'help', d: 'Comment မှာ အဖြေရေး။ စကားပြော live တွေအတွက် ကောင်းတယ်။' },
+  fun: { t: 'ပျော်စရာ', i: 'sparkle', d: 'အနိုင်အရှုံး မရှိ၊ ပွဲကြား ပျော်စရာ။' },
+  pagoda: { t: 'ဘုရား', i: 'pagoda', d: 'ဘုရားဖူး၊ ကုသိုလ်ပြု live တွေအတွက် scene များ။ ပန်း၊ ဆီမီး၊ ဆွမ်း လှူ။' },
+};
+const catOf = (s) => (s.type === 'game' ? s.cat || 'fun' : 'pagoda');
+const thumb = (s) => '/' + (s.thumb || (s.halls && s.halls['9x16'] && s.halls['9x16'].day) || '');
+const small = (id) => `/thumbs/${id}.jpg?v=2`;   /* 324x576 ~30 KB (tools/make_thumbs.sh); the full picture is 0.5-1 MB */
+/* designed posters (tools/make_posters.py) + 7 s preview videos (tools/capture_game.mjs) for the 3D games */
+const MEDIA = { regions: 'regions', island: 'island', football: 'football', marble: 'marble', derby: 'derby', lethwei: 'lethwei', tug: 'tug', boysgirls: 'tug' };
+const art = (id) => `/posters/${MEDIA[id] || id}.jpg?v=2`;   /* AI key art for every scene (Nano Banana Pro / GPT Image); fb() falls back to the old picture */
+const clip = (id) => MEDIA[id] ? `/previews/${MEDIA[id]}.mp4?v=1` : '';
+const fb = (s) => `onerror="this.onerror=null;this.src='${thumb(s)}'"`;
+const PAD = [['laugh', 'ရယ်သံ', '#f59e0b,#d97706'], ['applause', 'လက်ခုပ်', '#10b981,#047857'], ['airhorn', 'Air horn', '#ef4444,#b91c1c'], ['wow', 'ဝိုး', '#8b5cf6,#6d28d9'],
+  ['boo', 'Boo', '#64748b,#334155'], ['fail', 'ရှုံးပြီ', '#f97316,#c2410c'], ['boing', 'Boing', '#ec4899,#be185d'], ['gong', 'မောင်း', '#eab308,#a16207'],
+  ['correct', 'မှန်တယ်', '#22c55e,#15803d'], ['wrong', 'မှားတယ်', '#f43f5e,#be123c'], ['tick', 'နာရီသံ', '#0ea5e9,#0369a1'], ['gallop', 'မြင်းခွာ', '#a16207,#713f12']];
+const TESTS = [['join', 'ဝင်လာ'], ['chat1', 'Comment "1"'], ['chat2', 'Comment "2"'], ['chatA', 'Comment "A"'], ['chat50', 'Comment "50"'], ['monkey', 'Comment မျောက်'], ['like', 'Like ×20'], ['follow', 'Follow'],
+  ['share', 'Share'], ['reset', 'ယနေ့ စာရင်း ရှင်းမယ်']];
+const GIFT_TESTS = [['Rose', 1], ['Finger Heart', 5], ['Rosa', 10], ['Perfume', 20], ['Doughnut', 30], ['Confetti', 100], ['Sunglasses', 199], ['Boxing Gloves', 299], ['Money Gun', 500], ['Galaxy', 1000]];
+const LIVE = { 'chat unavailable': 'YouTube chat ချိတ်မရပါ', 'chat disabled': 'YouTube chat ပိတ်ထားပါတယ်', 'quota limit': 'YouTube API quota ပြည့်နေပါတယ်', reconnecting: 'TikTok ပြန်ချိတ်နေ', connected: 'TikTok ချိတ်မိနေ', waiting: 'Live စောင့်နေ', connecting: 'ချိတ်နေ', off: 'Overlay မဖွင့်ရသေး', ended: 'Live ပြီးသွားပြီ', 'free limit': 'အခမဲ့ ချိန် ပြည့်ပြီ' };
+const ago = (t) => { const s = Math.max(0, (Date.now() - t) / 1000); return s < 10 ? 'ယခု' : s < 60 ? `${s | 0} စက္ကန့်` : s < 3600 ? `${(s / 60) | 0} မိနစ်` : `${(s / 3600) | 0} နာရီ`; };
+const AVC = ['#e5484d', '#e08a1e', '#3e8ce0', '#2fa66a', '#8e5bd8', '#d9633a', '#2a9d8f', '#d14d93'];
+const avColor = (n) => AVC[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
+
+// ---------------- account / settings
+function showMe(on) { $('guestCard').classList.toggle('hide', on); $('meCards').classList.toggle('hide', !on); $('loginBtn').classList.toggle('hide', on); if (on && typeof tourMaybe === 'function') tourMaybe(); }
+function drawVerify(d) {
+  const box = $('vfBox'); if (!box || !d) return;
+  const next = d.nextUserChange ? `<small>နောက်တစ်ခါ username ပြောင်းလို့ရမယ့်ရက်: ${new Date(d.nextUserChange).toLocaleDateString('en-GB')}</small>` : '';
+  if (d.lostUsername && !d.settings.username) { box.className = 'vf warn'; box.innerHTML = `<b class="t">@${esc(d.lostUsername.username)} ကို ဖြုတ်လိုက်ပါပြီ</b>ပိုင်ရှင်အစစ်က အဲဒီ username ကို အတည်ပြုလိုက်လို့ပါ။ ကိုယ့် TikTok username ကို ပြန်ထည့်ပါ။`; return; }
+  if (!d.settings.username) { box.className = 'vf hide'; return; }
+  if (!d.verified && !d.usernameShared) { box.className = 'vf hide'; return; }
+  if (d.verified) { box.className = 'vf ok'; box.innerHTML = `<b class="t"><svg class="ic sm"><use href="/site/icons.svg#i-check"/></svg>@${esc(d.settings.username)} အတည်ပြုပြီး</b>${next}`; return; }
+  box.className = 'vf warn';
+  box.innerHTML = `<b class="t">ဒီ username ကို တခြားအကောင့်ကလည်း သုံးနေပါတယ်</b>ကိုယ်ပိုင်ကြောင်း အတည်ပြုချင်ရင် TikTok မှာ Live စပြီး <b>ကိုယ့်အကောင့်ကနေ</b> comment မှာ ဒီကုဒ်ကို ရေးပါ။ ရေးလိုက်တာနဲ့ အလိုလို အတည်ဖြစ်ပါမယ်။
+    <div class="code"><span>${esc(d.verifyCode || '')}</span><button class="btn btn-quiet sm" id="vfCopy" type="button">Copy</button></div>
+    <small>အတည်ပြုပြီးရင် တခြားလူ ဒီ username ကို ယူသုံးလို့ မရတော့ပါဘူး။</small>${next}`;
+  $('vfCopy').onclick = () => navigator.clipboard.writeText(d.verifyCode || '').then(() => toast('ကုဒ် Copy ကူးပြီးပါပြီ'));
+}
+function status(d) {
+  const youtube = d.settings.platform === 'youtube';
+  $('studioConnectionTitle').textContent = (youtube ? 'YouTube' : 'TikTok') + ' ချိတ်ဆက်မှု';
+  if (youtube) $('vfBox').classList.add('hide'); else drawVerify(d);
+  $('username').closest('.row').classList.toggle('hide', youtube);
+  const st = d.live || 'off', on = st === 'connected', wait = st === 'waiting' || st === 'connecting' || st === 'reconnecting';
+  for (const id of ['sessDot', 'stDot']) { $(id).classList.toggle('on', on); $(id).classList.toggle('wait', wait); }
+  $('sess').classList.toggle('on', on); $('stBox').classList.toggle('on', on);
+  $('sessTxt').textContent = on ? (youtube ? 'YouTube Live' : `@${d.settings.username}`) + (d.viewers ? ` · ${d.viewers} ယောက် ကြည့်နေ` : '') : LIVE[st] || st;
+  $('stTxt').textContent = LIVE[st] || st; $('stViewers').innerHTML = on && d.viewers ? `${ic('eye', 'sm')}${d.viewers}` : '';
+  $('stOvl').textContent = d.overlays ? `Overlay ${d.overlays} ခု ဖွင့်ထားတယ်` : 'LIVE Studio မှာ overlay link ထည့်ပြီး ဖွင့်ပါ';
+  if (d.plan === 'free') { const left = d.freeMinutesLeft ?? 0; const fm = d.freeMinutes || 30; $('freePill').textContent = `အခမဲ့ ${left}/${fm} မိနစ်`; $('freeMeter').style.width = (left / fm * 100) + '%'; }
+  const k = `${on}|${d.overlays || 0}`; if (k !== status.k) { status.k = k; drawHero(); if (Object.keys(SCENES).length) drawCatalog(); }
+  drawGoLive();
+  window.PagodaStudio?.drawLive();
+  if (status.live !== st) { status.live = st; if (status.seen) loadReport(); status.seen = 1; }
+}
+function fill(d) {
+  const s = d.settings; SCENE = s.scene;
+  $('username').value = s.username ? '@' + s.username : '';
+  $$('[data-ratio]').forEach(b => b.classList.toggle('on', b.dataset.ratio === s.ratio));
+  $('bgm').checked = !!s.bgm; $('vol').value = s.vol ?? 0.35; $('safe').checked = s.safeMode !== false; $('board').checked = !!s.board; $('listed').checked = s.listed !== false;
+  $$('[data-fx]').forEach(i => { const v = (s.fx || {})[i.dataset.fx]; i.checked = v === undefined ? true : !!v; });
+  $$('[data-voice]').forEach(b => b.classList.toggle('on', b.dataset.voice === ((s.fx || {}).readerVoice === 'thiha' ? 'thiha' : 'nilar')));
+  $('gtitle').value = s.goal.title; $('gcoins').value = s.goal.coins; $('gstep').value = s.goal.step; $('likes').value = s.likeMilestone;
+  $('matches').value = (s.matches || []).map(m => m.join(' - ')).join('\n');
+  $('team1').value = (s.teams || [])[0] || 'ရန်ကုန်'; $('team2').value = (s.teams || [])[1] || 'မန္တလေး';
+  $('l1').value = d.links.overlay; $('l2').value = d.links.overlay16x9; $('mykey').value = d.key;
+  const free = d.plan === 'free';
+  $('planTag').textContent = free ? 'FREE PLAN' : !d.active ? 'EXPIRED' : 'PRO PLAN';
+  $('planName').textContent = free ? 'အခမဲ့' : !d.active ? 'သက်တမ်း ကုန်သွားပြီ' : (d.plan === 'pro' ? 'Pro' : d.plan);
+  if (AUTH.user) $('planTag').title = AUTH.user.email;
+  $('planSub').textContent = free ? `တစ်ရက် ${d.freeMinutes || 30} မိနစ် · watermark ပါ` : d.expires ? `${new Date(d.expires).toLocaleDateString()} အထိ` : 'သက်တမ်း အကန့်အသတ် မရှိ';
+  $('freeMeterBox').classList.toggle('hide', !free); $('planBuy').classList.toggle('hide', !free && d.active); $('freePill').classList.toggle('hide', !free); $('proBtn').classList.toggle('hide', !free && d.active);
+}
+let EDIT = 0;   /* edit counter: a slow autosave reply must not overwrite a newer edit in the form */
+async function load(settings, rev) {
+  const [ok, d] = await api('/api/me', { key: KEY, settings });
+  if (!ok) { if (d.error === 'unknown key' || d.error === 'owned') { $('err').textContent = d.error === 'owned' ? (d.message || 'ဒီ key က တခြားအကောင့် ပိုင်ပါတယ်') : 'Key မမှန်ပါ'; localStorage.removeItem('pl_key'); KEY = ''; } showMe(false); return false; }
+  ME = d; localStorage.setItem('pl_key', KEY); showMe(true); if (rev === undefined || rev === EDIT) fill(d); status(d); if (d.usernameError) toast(d.usernameError); if (d.sceneError) toast(d.sceneError, 5000); drawAll(); drawKeys(); drawAccounts(); if (!load.rep) { load.rep = 1; loadReport(); } return true;
+}
+function collect() {
+  const fx = { readerVoice: ($$('[data-voice].on')[0] || {}).dataset?.voice || 'nilar' }; $$('[data-fx]').forEach(i => (fx[i.dataset.fx] = i.checked));
+  return { username: $('username').value, scene: SCENE, ratio: ($$('[data-ratio].on')[0] || {}).dataset?.ratio || '9x16', bgm: $('bgm').checked, vol: Number($('vol').value),
+    safeMode: $('safe').checked, board: $('board').checked, listed: $('listed').checked, fx, teams: [$('team1').value, $('team2').value], matches: $('matches').value.split('\n').map(l => l.split(/\s+(?:-|vs|VS|🆚|နဲ့)\s+/).map(t => t.trim())).filter(m => m.length === 2 && m[0] && m[1]),
+    goal: { title: $('gtitle').value, coins: Number($('gcoins').value), step: Number($('gstep').value) }, likeMilestone: Number($('likes').value) };
+}
+let saveT = 0;
+function autosave(msg = 'သိမ်းပြီးပါပြီ') { if (!ME) return; clearTimeout(saveT); const rev = ++EDIT; saveT = setTimeout(async () => { if (await load(collect(), rev)) toast(msg); }, 450); }
+$$('.left input[type=checkbox], #vol, #gtitle, #gcoins, #gstep, #likes, #team1, #team2, #matches').forEach(i => i.addEventListener('change', () => autosave()));
+$$('[data-ratio]').forEach(b => b.onclick = () => { $$('[data-ratio]').forEach(x => x.classList.toggle('on', x === b)); autosave('Screen ပြောင်းပြီးပါပြီ'); });
+$$('[data-voice]').forEach(b => b.onclick = () => { $$('[data-voice]').forEach(x => x.classList.toggle('on', x === b)); autosave(`${b.textContent.trim().split(' ')[0]} အသံ ရွေးပြီးပါပြီ`); });
+/* First-visit guided tour: a ring around each part of the dashboard and a short card. Phones switch to the right bottom tab first. */
+const TOUR = [
+  { el: '#username', tab: 'controls', t: 'TikTok အကောင့် ချိတ်', d: 'TikTok username ထည့်ပြီး ချိတ်မယ် ကို နှိပ်ပါ။ Live စလိုက်တာနဲ့ comment၊ like၊ gift တွေ ဒီကနေ အလိုလို ဝင်လာမယ်။' },
+  { el: '.bar', tab: 'games', t: 'ဂိမ်း ရွေး', d: 'ကြည့်သူတွေ ကစားမယ့် ဂိမ်းကို ဒီကနေ ရွေးပါ။ Live နေတုန်း ပြောင်းလည်း LIVE Studio ထဲက link ကို ပြန်ထည့်စရာ မလိုပါ။' },
+  { el: '#openStudio', tab: 'controls', t: 'Studio Preview', d: 'Overlay ပေါ်မှာ ပေါ်မယ့် setting အားလုံး ဒီထဲမှာ။ Live Simulator နှိပ်ရင် အတု ကြည့်သူတွေနဲ့ ဂိမ်းကို အရင် စမ်းကြည့်လို့ရတယ်။' },
+  { el: '#openSetup', tab: 'controls', t: 'Overlay link', d: 'ဒီ link ကို TikTok LIVE Studio → Add source → Link ထဲမှာ တစ်ခါပဲ ထည့်ရပါတယ်။ Width 1080 / Height 1920။' },
+  { el: '#golive', tab: 'games', t: 'Live မစခင် စစ်ရန်', d: 'ဒီ checklist ကို အမှန်ခြစ် ပြည့်ရင် Live လွှင့်လို့ ရပါပြီ။ ပြီးတဲ့ အဆင့်တွေကို အလိုလို အမှန်ခြစ်ပေးမယ်။' },
+];
+let tourI = -1, tourRing, tourCard;
+function tourEnd() { tourI = -1; tourRing?.remove(); tourCard?.remove(); tourRing = tourCard = null; removeEventListener('resize', tourPlace); try { localStorage.setItem('al-tour', '1'); } catch {} }
+function tourPlace() {
+  const st = TOUR[tourI]; if (!st) return;
+  const el = document.querySelector(st.el); if (!el) return;
+  const r = el.getBoundingClientRect(), pad = 8, W = innerWidth, H = innerHeight;
+  Object.assign(tourRing.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+  const cw = tourCard.offsetWidth, ch = tourCard.offsetHeight;
+  let top = r.bottom + 16; if (top + ch > H - 90) top = Math.max(12, r.top - ch - 16);
+  tourCard.style.top = top + 'px'; tourCard.style.left = Math.min(W - cw - 16, Math.max(16, r.left + r.width / 2 - cw / 2)) + 'px';
+}
+function tourGo(i) {
+  const list = TOUR.filter(st => { const el = document.querySelector(st.el); return el && !el.closest('.hide'); });
+  if (i < 0 || i >= list.length) return tourEnd();
+  tourI = TOUR.indexOf(list[i]); const st = list[i];
+  if (matchMedia('(max-width: 900px)').matches) { const b = document.querySelector(`[data-bt="${st.tab}"]`); if (b) b.click(); }
+  if (!tourRing) { tourRing = document.createElement('div'); tourRing.className = 'tour-ring'; tourCard = document.createElement('div'); tourCard.className = 'tour-card'; tourCard.setAttribute('role', 'dialog'); document.body.append(tourRing, tourCard); addEventListener('resize', tourPlace); }
+  tourCard.innerHTML = `<div class="n">${i + 1} / ${list.length}</div><h4>${st.t}</h4><p>${st.d}</p><div class="b"><button class="skip" type="button">ကျော်မယ်</button>${i ? '<button class="btn btn-quiet sm" type="button" data-tb>နောက်သို့</button>' : ''}<button class="btn btn-primary sm" type="button" data-tn>${i === list.length - 1 ? 'ပြီးပြီ' : 'ရှေ့ဆက်'}</button></div>`;
+  tourCard.querySelector('.skip').onclick = tourEnd;
+  tourCard.querySelector('[data-tn]').onclick = () => tourGo(i + 1);
+  if (i) tourCard.querySelector('[data-tb]').onclick = () => tourGo(i - 1);
+  document.querySelector(st.el).scrollIntoView({ block: 'center', behavior: 'instant' });
+  requestAnimationFrame(tourPlace); tourCard.querySelector('[data-tn]').focus();
+}
+function tourMaybe() { setTimeout(() => { try { if (localStorage.getItem('al-tour')) return; } catch { return; } if (tourI < 0) tourGo(0); }, 900); }
+$('tourAgain').onclick = () => tourGo(0);
+addEventListener('keydown', e => { if (tourI >= 0 && e.key === 'Escape') tourEnd(); });
+$('openStudio2').onclick = (e) => { e.preventDefault(); $('openStudio').click(); };
+$('connect').onclick = () => autosave('ချိတ်ဆက်နေပါပြီ။ Live ဖွင့်ထားရင် ချက်ချင်း ချိတ်မိမယ်');
+$('username').onkeydown = (e) => { if (e.key === 'Enter') $('connect').click(); };
+
+// ---------------- games
+async function pickScene(id) {
+  if (!ME) { openLogin(); return; }
+  if (ME.overlays) { window.PagodaStudio.open(id); return; }
+  if (SCENES[id]?.pro && !isPro()) { toast(`${SCENES[id].name} က Pro member တွေအတွက်ပဲ ဖြစ်ပါတယ် · Pro ဝယ်ပြီးမှ Live မှာ သုံးလို့ရပါမယ်`, 5000); return; }
+  SCENE = id; localStorage.setItem('al-picked', '1'); drawAll(); if (await load({ ...collect(), scene: id })) toast(`${SCENES[id].name} — live ထဲ ပြောင်းပြီးပါပြီ`);
+}
+const onAir = () => !!(ME && ME.live === 'connected' && ME.overlays);
+const isPro = () => !!(ME && ME.plan !== 'free' && ME.active !== false);
+function cardHtml(id, showCat) {
+  const s = SCENES[id], sel = id === SCENE;
+  const meta = [s.pro ? '<b class="pro-tag">Pro</b>' : '', showCat ? (CATS[catOf(s)] || {}).t : '', s.new ? '<em>အသစ်</em>' : ''].filter(Boolean).join(' · ');
+  const tag = sel ? (onAir() ? '<span class="air tag">ON AIR</span>' : '<span class="air idle">ရွေးထား</span>') : '';
+  return `<button class="tile ${sel ? 'sel' : ''}" data-s="${id}" aria-pressed="${sel}" title="${esc(noEmoji(s.about))}"><span class="im"><img src="${art(id)}" ${fb(s)} alt="" loading="lazy" decoding="async">${tag}</span>` +
+    `<span class="nm">${esc(s.name)}</span>${meta ? `<span class="mt">${meta}</span>` : ''}</button>`;
+}
+const catSection = (k, list) => { const v = CATS[k];
+  return `<section class="cat"><div class="hd">${ic(v.i)}<h3>${v.t}</h3><span class="n">${list.length} ခု</span></div><p class="d">${v.d}</p><div class="grid">${list.map(id => cardHtml(id)).join('')}</div></section>`; };
+function drawCatalog() {
+  const ids = Object.keys(SCENES), q = $('search').value.trim().toLowerCase();
+  const count = (c) => ids.filter(id => catOf(SCENES[id]) === c).length;
+  const tab = (k, t, n) => `<button class="${CAT === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${CAT === k}">${t} <span class="n">${n}</span></button>`;
+  $('chips').innerHTML = tab('all', 'အားလုံး', ids.length) + Object.entries(CATS).filter(([k]) => count(k)).map(([k, v]) => tab(k, v.t, count(k))).join('');
+  const match = (id) => { const s = SCENES[id]; return (CAT === 'all' || catOf(s) === CAT) && (!q || `${s.name} ${s.en || ''} ${s.about || ''}`.toLowerCase().includes(q)); };
+  let html = '';
+  if (CAT === 'all' && !q) {
+    for (const k of Object.keys(CATS)) { const list = ids.filter(id => catOf(SCENES[id]) === k).sort((a, b) => (SCENES[b].new ? 1 : 0) - (SCENES[a].new ? 1 : 0)); if (list.length) html += catSection(k, list); }
+  } else {
+    const list = ids.filter(match);
+    html = !list.length ? '<div class="empty">ရှာတာ မတွေ့ပါ</div>' : q ? `<div class="grid">${list.map(id => cardHtml(id, true)).join('')}</div>` : catSection(CAT, list);
+  }
+  $('catalog').innerHTML = html; tabFade();
+  $$('[data-cat]').forEach(b => b.onclick = () => { CAT = b.dataset.cat; drawCatalog(); });
+  $$('#catalog [data-s]').forEach(b => b.onclick = () => pickScene(b.dataset.s));
+}
+function tabFade() { const t = $('chips'); t.classList.toggle('more', t.scrollWidth > t.clientWidth + 2 && t.scrollLeft + t.clientWidth < t.scrollWidth - 2); }
+$('chips').addEventListener('scroll', tabFade, { passive: true }); addEventListener('resize', tabFade);
+function drawRank() {
+  const rows = WEEK.filter(w => SCENES[w.scene] && w[RK] > 0).sort((a, b) => b[RK] - a[RK]).slice(0, 5);
+  if (!rows.length) { $('rankList').innerHTML = '<div class="empty">Live တွေ စလွှင့်တာနဲ့ ဒီအပတ် ranking ဒီမှာ ပေါ်လာပါမယ်။</div>'; return; }
+  $('rankList').innerHTML = rows.map((w, i) => { const s = SCENES[w.scene];
+    return `<div class="rk" data-s="${w.scene}"><span class="n">${i + 1}</span><img src="${small(w.scene)}" ${fb(s)} alt="" loading="lazy"><div class="nm"><b>${esc(s.name)}</b><small>${(CATS[catOf(s)] || {}).t || ''} · Live ${w.creators} ယောက်</small></div>
+      <span class="val">${RK === 'coins' ? `${ic('gem', 'sm')}${w.coins.toLocaleString()}` : `${ic('clock', 'sm')}${w.minutes >= 60 ? (w.minutes / 60).toFixed(1) + ' နာရီ' : w.minutes + ' မိနစ်'}`}</span></div>`; }).join('');
+  $$('#rankList [data-s]').forEach(b => b.onclick = () => pickScene(b.dataset.s));
+}
+$$('[data-rk]').forEach(b => b.onclick = () => { RK = b.dataset.rk; $$('[data-rk]').forEach(x => x.classList.toggle('on', x === b)); drawRank(); });
+function drawHero() {
+  let html, cls = 'now';
+  if (!ME) {
+    cls = 'now guest';
+    html = `<div><h2>TikTok LIVE ကို ကြည့်သူတွေ ကစားလို့ရတဲ့ ပွဲ ဖြစ်အောင်</h2><ol class="flow">
+      <li><b>TikTok username ထည့်</b>Password မလို၊ တစ်ရက် 30 မိနစ် အခမဲ့</li>
+      <li><b>Overlay link ကို တစ်ခါပဲ ထည့်</b>TikTok LIVE Studio သို့မဟုတ် OBS မှာ</li>
+      <li><b>ဂိမ်း ရွေး</b>ကြည့်သူတွေ comment၊ like၊ gift နဲ့ ကစားကြမယ်</li></ol></div>
+      <div class="act"><button class="btn btn-primary" data-open-login>${ic('play', 'sm')}အခမဲ့ စမယ်</button><a class="btn btn-quiet" href="/guide">${ic('book', 'sm')}လမ်းညွှန်</a></div>`;
+  } else {
+    const s = SCENES[SCENE], ov = ME.overlays || 0;
+    const lbl = onAir() ? '<span class="tag">ON AIR</span>' : !ov ? '<span class="lbl warn">Overlay မဖွင့်ရသေး — Setup ကနေ link ယူပြီး LIVE Studio မှာ ထည့်ပါ</span>'
+      : `<span class="lbl">Overlay ${ov} ခု ဖွင့်ထား · ${LIVE[ME.live] || ME.live || ''}</span>`;
+    html = (s ? `<img src="${art(SCENE)}" ${fb(s)} alt=""><div>${lbl}<h2>${esc(s.name)}</h2><p>${esc(noEmoji(s.about))}</p></div>`
+      : `<div class="ph">${ic('gamepad', 'lg')}</div><div>${lbl}<h2>ဂိမ်း မရွေးရသေး</h2><p>အောက်က ဂိမ်းတစ်ခုကို ရွေးပါ။</p></div>`) +
+      `<div class="act"><button class="btn btn-quiet sm" data-setup>${ic('link', 'sm')}Setup</button><button class="btn btn-quiet sm" data-try>${ic('flask', 'sm')}စမ်းကြည့်</button></div>`;
+  }
+  const h = $('hero'); if (h._html === html && h.className === cls) return;
+  h._html = html; h.className = cls; h.innerHTML = html;
+  $$('#hero [data-open-login]').forEach(b => b.onclick = openLogin);
+  $$('#hero [data-setup]').forEach(b => b.onclick = () => $('openSetup').click());
+  $$('#hero [data-try]').forEach(b => b.onclick = () => {
+    window.PagodaStudio.open();
+  });
+}
+/* Overlay and TikTok status come from /api/me. Rehearsal and the audio check are confirmed on this device. */
+function goTab(t) { if (matchMedia('(max-width:1180px)').matches) $$(`[data-bt="${t}"]`)[0].click(); }
+function drawGoLive() {
+  const box = $('golive'); if (!ME) { box.classList.add('hide'); return; }
+  const st = ME.live || 'off', ov = ME.overlays || 0, sc = SCENES[SCENE], user = ME.settings && ME.settings.username;
+  const picked = SCENE !== 'lake' || localStorage.getItem('al-picked') === '1';
+  const verifiedPreview = localStorage.getItem('al-preview-' + ME.key) === SCENE;
+  const verifiedSound = localStorage.getItem('al-sound-' + ME.key) === SCENE;
+  const started = st === 'connected';
+  const youtube = ME.settings.platform === 'youtube';
+  const steps = [
+    { done: youtube ? !!ME.settings.youtubeVideo : !!user, t: youtube ? 'YouTube Live link ထည့်' : 'TikTok username ထည့်', d: youtube ? 'YouTube Live chat ကို ချိတ်ပါ' : user ? '@' + user : 'Password မလို — username ပဲ ထည့်ရတယ်', b: 'ထည့်မယ်', go: () => { if (youtube) window.PagodaStudio.open(SCENE, 'broadcast'); else { goTab('controls'); $('username').focus(); } } },
+    { done: picked && !!sc, t: 'ဂိမ်း ရွေး', d: sc && picked ? sc.name : 'အောက်က ဂိမ်းတစ်ခုကို နှိပ်လိုက်ရုံပဲ', b: 'ဂိမ်း ရွေးမယ်', go: () => $('search').scrollIntoView({ behavior: 'smooth', block: 'start' }) },
+    { done: ov > 0, t: 'Overlay link ကို LIVE Studio ထဲ ထည့်', d: ov ? `Overlay ${ov} ခု ဖွင့်ထားတယ်` : 'Setup ကနေ link copy → Add source → Link', b: 'Link ယူမယ်', go: () => $('openSetup').click() },
+    { done: started, t: youtube ? 'YouTube chat ချိတ်' : 'TikTok မှာ LIVE စ', d: started ? 'ချိတ်မိပြီ' : 'Live စလိုက်တာနဲ့ ဒီမှာ အလိုလို ချိတ်မယ်', b: 'Live setup', go: () => window.PagodaStudio.open(SCENE, 'broadcast') },
+  ];
+  const n = steps.filter(x => x.done).length, cur = steps.findIndex(x => !x.done);
+  if (n === steps.length) { box.classList.add('hide'); box._k = ''; return; }
+  const k = steps.map(x => +x.done + x.d).join('|') + st; if (box._k === k && !box.classList.contains('hide')) return; box._k = k;
+  const C = 2 * Math.PI * 26;
+  box.innerHTML = `<div class="ring" role="img" aria-label="${n} / ${steps.length} ပြီးပြီ"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - n / steps.length)}"/></svg><b>${n}/${steps.length}</b></div>
+    <h3>Live လွှင့်ဖို့ အဆင်သင့် ဖြစ်ပြီလား</h3><p class="hint">${steps.length - n} ဆင့် ကျန်သေးတယ် — ပြီးတာနဲ့ အလိုလို အမှန်ခြစ်ပေးမယ်</p>
+    <ol>${steps.map((x, i) => `<li class="${x.done ? 'done' : i === cur ? 'cur' : ''}"><span class="mk">${x.done ? ic('check', 'sm') : i + 1}</span><span><b>${x.t}</b><small>${esc(x.d)}</small></span>${
+      i !== cur ? '' : (i === steps.length - 1 && (st === 'waiting' || st === 'connecting' || st === 'reconnecting')) ? `<span class="wait"><span class="dot wait"></span>${LIVE[st]}</span>` : `<button class="btn btn-primary sm" data-gl="${i}">${x.b}</button>`}</li>`).join('')}</ol>`;
+  box.insertAdjacentHTML('beforeend', '<p class="gl-tip">Live မစခင် <button type="button" class="lnk" id="glPreview">Preview မှာ စမ်းကြည့်</button> လို့ ရပါတယ် (မလုပ်လည်း ရပါတယ်)</p>');
+  $('glPreview').onclick = () => window.PagodaStudio.open();
+  box.classList.remove('hide');
+  $$('#golive [data-gl]').forEach(b => b.onclick = () => steps[+b.dataset.gl].go());
+}
+/* ---------------- Live report (server: /api/me/sessions — one record per TikTok live, test events not counted) */
+let REPORT = [], REPORT_ID = 0;
+const num = (n) => Number(n || 0).toLocaleString('en-US');
+const fmtDur = (m) => m < 60 ? `${m} မိနစ်` : `${(m / 60) | 0} နာရီ ${m % 60} မိနစ်`;
+const fmtWhen = (t) => { const d = new Date(t); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+const imgVia = (u) => u ? '/img?u=' + encodeURIComponent(u) : '';
+async function loadReport() {
+  if (!ME) return;
+  const [ok, d] = await api('/api/me/sessions', { key: KEY, id: REPORT_ID || undefined });
+  if (ok) { REPORT = d.sessions || []; drawReport(); }
+}
+function drawReport() {
+  const box = $('report'), cur = REPORT.find(x => x.top) || REPORT[0];
+  if (!ME || !cur) { box.classList.add('hide'); return; }
+  const sceneNames = (cur.scenes || []).map(id => (SCENES[id] || {}).name).filter(Boolean).slice(0, 3).join(' · ');
+  const title = cur.live ? '<span class="tag">LIVE</span>ယခု Live' : cur.id === (REPORT[0] || {}).id ? 'နောက်ဆုံး Live အစီရင်ခံစာ' : 'Live အစီရင်ခံစာ';
+  const tile = (icn, v, t) => `<div class="tl"><b>${num(v)}</b><small>${ic(icn, 'sm')}${t}</small></div>`;
+  const av = (d) => d.avatar ? `<img src="${imgVia(d.avatar)}" alt="" loading="lazy">` : `<span class="ph" style="background:${avColor(d.name)}">${esc(String(d.name || '?').slice(0, 1))}</span>`;
+  box.innerHTML = `<div class="rh"><h3>${title}</h3>${REPORT.length > 1 ? `<select id="rsel" aria-label="Live ရွေးရန်">${REPORT.map(x => `<option value="${x.id}" ${x.id === cur.id ? 'selected' : ''}>${fmtWhen(x.start)}${x.live ? ' · LIVE' : ` · ${num(x.coins)} coins`}</option>`).join('')}</select>` : ''}</div>
+    <p class="when">${fmtWhen(cur.start)} · ${fmtDur(cur.minutes)}${sceneNames ? ' · ' + esc(sceneNames) : ''}</p>
+    <div class="big"><b>${num(cur.coins)}</b><span>Diamonds · ${num(cur.gifters)} ယောက် gift ပို့ခဲ့တယ်</span></div>
+    <div class="tl3">${tile('gift', cur.gifts, 'Gift')}${tile('heart', cur.likes, 'Like')}${tile('eye', cur.peak, 'အများဆုံး ကြည့်')}${tile('userplus', cur.follows, 'Follow အသစ်')}${tile('chat', cur.comments, 'Comment')}${tile('users', cur.joins, 'ဝင်လာသူ')}</div>
+    <div class="tops"><div><h4>ထိပ်ဆုံး Gift ပို့သူ</h4>${(cur.top || []).slice(0, 3).map((d, i) => `<div class="tp"><span class="r">${i + 1}</span>${av(d)}<span class="n">${esc(d.name)}</span><span class="c">${num(d.coins)}</span></div>`).join('') || '<div class="none">Gift မရသေးဘူး</div>'}</div>
+      <div><h4>အများဆုံး ရတဲ့ Gift</h4>${(cur.topGifts || []).slice(0, 3).map((g, i) => `<div class="tp"><span class="r">${i + 1}</span>${g.image ? `<img class="gi" src="${imgVia(g.image)}" alt="">` : `<span class="ph">${ic('gift', 'sm')}</span>`}<span class="n">${esc(g.name)}</span><span class="c">×${num(g.count)}</span></div>`).join('') || '<div class="none">—</div>'}</div></div>
+    <div class="acts"><button class="btn btn-primary sm" id="rshare">${ic('send', 'sm')}ပုံ ထုတ်ပြီး share မယ်</button></div>`;
+  box.classList.remove('hide');
+  if ($('rsel')) $('rsel').onchange = (e) => { REPORT_ID = Number(e.target.value); loadReport(); };
+  $('rshare').onclick = () => shareReport(cur);
+}
+/* 1080x1920 picture for TikTok / Facebook stories, drawn in the current theme colour */
+function loadImg(src) { return new Promise((ok) => { if (!src) return ok(null); const im = new Image(); const t = setTimeout(() => ok(null), 4000); im.onload = () => { clearTimeout(t); ok(im); }; im.onerror = () => { clearTimeout(t); ok(null); }; im.src = src; }); }
+async function shareReport(cur) {
+  const btn = $('rshare'); btn.disabled = true;
+  try {
+    await Promise.all([document.fonts.load('800 120px Sora'), document.fonts.load('600 40px "Noto Sans Myanmar"')]).catch(() => {});
+    const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    const css = getComputedStyle(document.documentElement), ac = css.getPropertyValue('--ac').trim() || '#d1fe17', rgb = css.getPropertyValue('--ac-rgb').trim() || '209,254,23';
+    const MY = '"Noto Sans Myanmar", sans-serif', SO = 'Sora, "Noto Sans Myanmar", sans-serif';
+    g.fillStyle = '#0f1113'; g.fillRect(0, 0, W, H);
+    let rg = g.createRadialGradient(W / 2, -120, 40, W / 2, -120, 1300); rg.addColorStop(0, `rgba(${rgb},.34)`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    rg = g.createRadialGradient(W, H, 40, W, H, 900); rg.addColorStop(0, `rgba(${rgb},.12)`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    const glass = (x, y, w, h, r = 36) => { g.save(); g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; g.stroke(); g.restore(); };
+    const text = (t, x, y, font, color, align = 'left', max) => { g.font = font; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillText(t, x, y, max); };
+    const logo = await loadImg('/site/icon-512.png');
+    if (logo) { g.save(); g.beginPath(); g.roundRect(72, 90, 96, 96, 24); g.clip(); g.drawImage(logo, 72, 90, 96, 96); g.restore(); }
+    text('Alpha Live Studio', 190, 152, `700 40px ${SO}`, '#f4f4f5');
+    text('LIVE REPORT', 72, 300, `800 34px ${SO}`, ac);
+    text(cur.platform === 'youtube' ? 'YouTube Live' : '@' + (cur.username || ME.settings.username || ''), 72, 384, `800 68px ${SO}`, '#ffffff', 'left', 936);
+    text(`${fmtWhen(cur.start)} · ${fmtDur(cur.minutes)}`, 72, 446, `500 34px ${MY}`, '#a1a1aa', 'left', 936);
+    glass(72, 500, 936, 300);
+    text('Diamonds', 112, 572, `600 34px ${SO}`, '#a1a1aa');
+    text(num(cur.coins), 108, 720, `800 150px ${SO}`, ac, 'left', 860);
+    text(`${num(cur.gifters)} ယောက် gift ပို့ခဲ့တယ်`, 112, 772, `500 32px ${MY}`, '#d4d4d8');
+    const tiles = [[cur.gifts, 'Gift'], [cur.likes, 'Like'], [cur.peak, 'အများဆုံး ကြည့်'], [cur.follows, 'Follow အသစ်'], [cur.comments, 'Comment'], [cur.joins, 'ဝင်လာသူ']];
+    tiles.forEach(([v, t], i) => { const x = 72 + (i % 2) * 480, y = 840 + ((i / 2) | 0) * 214; glass(x, y, 456, 190, 30); text(num(v), x + 36, y + 102, `800 72px ${SO}`, '#ffffff', 'left', 390); text(t, x + 38, y + 156, `500 32px ${MY}`, '#a1a1aa', 'left', 390); });
+    text('ထိပ်ဆုံး Gift ပို့သူ', 72, 1532, `600 36px ${MY}`, '#d4d4d8');
+    const top = (cur.top || []).slice(0, 3), avs = await Promise.all(top.map(d => loadImg(imgVia(d.avatar))));
+    if (!top.length) text('Gift မရသေးဘူး', 72, 1612, `500 32px ${MY}`, '#80808a');
+    top.forEach((d, i) => { const y = 1580 + i * 96;
+      text(String(i + 1), 86, y + 50, `800 40px ${SO}`, ac, 'center');
+      g.save(); g.beginPath(); g.arc(160, y + 36, 34, 0, Math.PI * 2); g.clip();
+      if (avs[i]) g.drawImage(avs[i], 126, y + 2, 68, 68); else { g.fillStyle = avColor(d.name); g.fillRect(126, y + 2, 68, 68); text(String(d.name || '?').slice(0, 1), 160, y + 50, `700 32px ${MY}`, '#fff', 'center'); }
+      g.restore();
+      text(d.name || '', 214, y + 48, `600 38px ${MY}`, '#f4f4f5', 'left', 560);
+      text(num(d.coins), 1008, y + 48, `800 38px ${SO}`, ac, 'right'); });
+    text('TikTok LIVE interactive games · Alpha Live Studio', W / 2, 1872, `500 26px ${SO}`, '#71717a', 'center');
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+    const name = `alpha-live-report-${new Date(cur.start).toISOString().slice(0, 10)}.png`, file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Live Report' }); toast('Share လုပ်ပြီးပါပြီ'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('ပုံ သိမ်းပြီးပါပြီ');
+  } finally { btn.disabled = false; }
+}
+setInterval(() => { if (!document.hidden && ME && ME.live === 'connected') loadReport(); }, 30000);
+function drawAll() { drawPads(); drawHero(); drawGoLive(); drawReport(); drawCatalog(); drawRank(); }
+$('search').oninput = drawCatalog;
+
+// ---------------- right column
+function drawPads() {
+  const saved = ME?.settings?.pads;
+  $('pad').innerHTML = saved ? saved.list.filter(p => p.on).slice(0, saved.grid).map(p => `<button data-pad="${esc(p.id)}" ${p.src.startsWith('builtin:') ? `data-sfx="${esc(p.src.slice(8))}"` : ''} style="--c:${p.color === 'rainbow' ? 'var(--ac)' : esc(p.color)}"><span>${esc(p.name)}</span>${p.trigger.type !== 'manual' ? `<small class="pad-trigger">${({comment:'Comment',gift:'Gift',follow:'Follow',share:'Share',join:'Join'})[p.trigger.type] || ''}</small>` : ''}</button>`).join('') : PAD.map(([n, t, g]) => `<button data-sfx="${n}" style="--c:${g.split(',')[0]}">${t}</button>`).join('');
+}
+drawPads();
+$('pad').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 250);
+  const [ok, d] = await send(b.dataset.pad ? { type: 'sfx', pad: b.dataset.pad } : { type: 'sfx', name: b.dataset.sfx });
+  if (ME) toast(ok ? `${b.querySelector('span')?.textContent || b.textContent.trim()} — live ထဲ ဖွင့်လိုက်ပြီ` : d.error || 'အသံဖွင့်လို့ မရသေးပါ');
+};
+$('tests').innerHTML = TESTS.map(([k, t]) => `<button data-t="${k}" class="${k === 'reset' ? 'wide' : ''}">${t}</button>`).join('');
+const send = (event) => {
+  if (!ME) { openLogin(); return Promise.resolve([false, {}]); }
+  if (['sfx', 'host', 'next'].includes(event.type)) return api('/api/me/control', { key: KEY, event });
+  return window.PagodaStudio.rehearse(event);
+};
+
+$('climb').onclick = () => send({ type: 'host', steps: 1 });
+addEventListener('keydown', (e) => { if (e.code === 'Space' && !$('rt-host').classList.contains('hide') && !document.activeElement.closest('input, select, textarea, [contenteditable]')) { e.preventDefault(); send({ type: 'host', steps: 1 }); } });
+const NAMES = ['Mya Mya', 'Ko Zaw', 'Thida', 'Aung Aung', 'Su Su', 'Min Thu'];
+$$('[data-t]').forEach(b => b.onclick = async () => {
+  const n = NAMES[(Math.random() * NAMES.length) | 0], user = { id: 'test-' + n, name: n }, gift = (nm, d) => ({ type: 'gift', user, gift: { name: nm, diamonds: d, count: 1 } }), chat = (text) => ({ type: 'chat', user, text });
+  const ev = { join: { type: 'join', user }, chat1: chat('1'), chat2: chat('2'), chatA: chat('A'), chat50: chat('50'), monkey: chat('🐒'), like: { type: 'like', user, count: 20 }, follow: { type: 'follow', user },
+    share: { type: 'share', user }, reset: { type: 'resetStats' } }[b.dataset.t];
+  const [ok, d] = await send(ev); if (ME) toast(ok ? 'ပို့ပြီးပါပြီ' : d.error || 'error');
+});
+/* real gift tiers + free-form coins / comment, so every gift move can be tried before going live */
+const testUser = () => { const nm = ($('tSide').value || '').trim() || NAMES[(Math.random() * NAMES.length) | 0]; return { id: 'test-' + nm, name: nm }; };
+const nearestGift = (c) => (GIFT_TESTS.slice().reverse().find(([, d]) => c >= d) || GIFT_TESTS[0])[0];
+async function sendGift(name, coins) { const n = Math.max(1, Math.min(10, Number($('tCount').value) || 1)); const [ok, d] = await send({ type: 'gift', user: testUser(), gift: { name, diamonds: coins, count: n } }); if (ME) toast(ok ? `${name} ${coins}💎${n > 1 ? ' ×' + n : ''} ပို့ပြီးပါပြီ` : d.error || 'error'); }
+$('giftTests').innerHTML = GIFT_TESTS.map(([nm, d]) => `<button data-g="${esc(nm)}" data-d="${d}">${esc(nm)} · ${d}💎</button>`).join('');
+$$('[data-g]').forEach(b => b.onclick = () => sendGift(b.dataset.g, Number(b.dataset.d)));
+$('tCoinsGo').onclick = () => { const c = Math.max(1, Math.round(Number($('tCoins').value) || 1)); sendGift(nearestGift(c), c); };
+$('tCoins').onkeydown = (e) => { if (e.key === 'Enter') $('tCoinsGo').click(); };
+$('tTextGo').onclick = async () => { const t = $('tText').value.trim(); if (!t) return; const [ok, d] = await send({ type: 'chat', user: testUser(), text: t }); if (ME) toast(ok ? `"${t}" ပို့ပြီးပါပြီ` : d.error || 'error'); };
+$('tText').onkeydown = (e) => { if (e.key === 'Enter') $('tTextGo').click(); };
+$$('[data-rt]').forEach(b => b.onclick = () => { $$('[data-rt]').forEach(x => x.classList.toggle('on', x === b)); ['pad', 'test', 'host'].forEach(k => $('rt-' + k).classList.toggle('hide', k !== b.dataset.rt)); });
+const gIcon = (g) => g.image ? `<img class="gimg" src="${esc(g.image)}" alt="" onerror="this.outerHTML='<span class=gph>${ic('gift').replace(/"/g, "&quot;")}</span>'">` : `<span class="gph">${ic('gift')}</span>`;
+async function refreshLive() {
+  const d = await get('/api/public/live'); if (!d) return;
+  $('liveCnt').textContent = d.total;
+  $('liveList').innerHTML = d.creators.length ? d.creators.map(c => `<div class="cr"><div class="av" style="background:${avColor(c.username)}">${esc((c.username || '?')[0].toUpperCase())}</div>
+    <div class="nm"><b>@${esc(c.username)}</b><small>${esc((SCENES[c.scene] || {}).name || c.scene)}${c.since ? ' · ' + ago(c.since) : ''}</small></div><span class="vw">${c.viewers ? ic('eye', 'sm') + c.viewers : ''}</span></div>`).join('')
+    : '<div class="empty">ဒီအချိန် live နေသူ မရှိသေးပါ။</div>';
+}
+async function refreshGifts() {
+  const d = await get('/api/public/gifts'); if (!d) return;
+  $('giftTop').innerHTML = d.top ? `<div class="top1">${gIcon(d.top)}<div class="nm"><small>ယနေ့ အကြီးဆုံး GIFT</small><b>${esc(d.top.name)}${d.top.count > 1 ? ' ×' + d.top.count : ''}</b>
+    <div style="font-size:11.5px;color:var(--muted)">@${esc(d.top.creator)} · ${esc((SCENES[d.top.scene] || {}).name || '')}</div></div><span class="coins">${ic('gem', 'sm')}${d.top.coins.toLocaleString()}</span></div>` : '';
+  $('giftList').innerHTML = d.recent.length ? d.recent.map(g => `<div class="gf">${gIcon(g)}<div class="nm"><b>${esc(g.name)}${g.count > 1 ? ' ×' + g.count : ''}</b><small>${esc((SCENES[g.scene] || {}).name || g.scene)} · @${esc(g.creator)} · ${ago(g.t)}</small></div><span class="coins">${ic('gem', 'sm')}${g.coins}</span></div>`).join('')
+    : '<div class="empty">Live တွေမှာ gift ဝင်လာတာနဲ့ ဒီမှာ ချက်ချင်း ပေါ်ပါမယ်။</div>';
+}
+async function refreshWeek() { const d = await get('/api/public/game-stats'); if (d) { WEEK = d.week || []; drawRank(); } }
+
+// ---------------- modals, nav, login
+function openLogin() { $('loginModal').classList.remove('hide'); setTimeout(() => $('freeUser').focus(), 50); }
+$('loginBtn').onclick = openLogin; $$('[data-open-login]').forEach(b => b.onclick = openLogin);
+$$('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hide'));
+$$('.modal').forEach(m => m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hide'); }));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.modal').forEach(m => m.classList.add('hide')); });
+$('openSetup').onclick = $('topLink').onclick = () => { if (!ME) return openLogin(); $('setupModal').classList.remove('hide'); };
+$$('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard.writeText($(b.dataset.copy).value); toast('Copy ကူးပြီးပါပြီ'); });
+$('go').onclick = async () => { KEY = $('key').value.trim().toUpperCase(); $('err').textContent = '';
+  if (AUTH.user) { const [ok, d] = await api('/api/auth/claim', { key: KEY }); if (!ok) return ($('err').textContent = d.error || 'Key မမှန်ပါ'); AUTH.keys = d.keys; }
+  if (await load()) { $('loginModal').classList.add('hide'); toast(AUTH.user ? 'Key ကို သင့်အကောင့်နဲ့ ချိတ်ပြီးပါပြီ' : 'ဝင်ပြီးပါပြီ'); } };
+$('key').onkeydown = (e) => { if (e.key === 'Enter') $('go').click(); };
+$('freeGo').onclick = async () => { $('freeErr').textContent = ''; const [ok, d] = await api('/api/free', { username: $('freeUser').value }); if (!ok) return ($('freeErr').textContent = d.error || 'error');
+  KEY = d.key; if (await load()) { $('loginModal').classList.add('hide'); toast(d.existing ? 'Key ဟောင်းနဲ့ ဝင်ပြီးပါပြီ' : 'အခမဲ့ key ရပါပြီ'); } };
+$('freeUser').onkeydown = (e) => { if (e.key === 'Enter') $('freeGo').click(); };
+$('logout').onclick = async () => { localStorage.removeItem('pl_key'); try { await fetch('/api/auth/logout', { method: 'POST' }); } catch {} location.reload(); };
+/* ---------------- Google sign-in: the account owns its keys (server: /api/auth/*) */
+let AUTH = { googleClientId: null, user: null, keys: [] };
+/* the key to open: the current one unless it is free/expired and the account owns an active paid key */
+function bestKey() {
+  const ks = AUTH.keys || [], cur = ks.find(x => x.key === KEY);
+  const paid = ks.filter(x => x.active && x.plan !== 'free').sort((a, b) => (b.expires ? Date.parse(b.expires) : Infinity) - (a.expires ? Date.parse(a.expires) : Infinity))[0];
+  if (cur && cur.active && (cur.plan !== 'free' || !paid)) return cur;
+  return paid || ks.find(x => x.active) || cur || ks[0];
+}
+function drawKeys() {
+  const box = $('myKeys'), ks = (AUTH.user && AUTH.keys) || [];
+  box.classList.toggle('hide', !ks.length); if (!ks.length) return;
+  const day = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  $('keyList').innerHTML = ks.map(k => {
+    const left = k.expires ? Math.ceil((Date.parse(k.expires) - Date.now()) / 864e5) : null, cur = k.key === KEY;
+    const badge = !k.active ? '<span class="kb off">သက်တမ်းကုန်</span>' : k.plan === 'free' ? '<span class="kb">Free</span>' : '<span class="kb pro">Pro</span>';
+    const when = k.plan === 'free' ? 'တစ်နေ့ ' + ((ME && ME.freeMinutes) || 30) + ' မိနစ်' : !k.expires ? 'သက်တမ်းမကုန်' : k.active ? day(k.expires) + ' အထိ · ' + left + ' ရက် ကျန်' : day(k.expires) + ' မှာ ကုန်ပြီ';
+    return `<div class="krow${cur ? ' cur' : ''}"><div class="kt">${badge}<code>${esc(k.key)}</code></div><small>${when}${k.username ? ' · @' + esc(k.username) : ''}${cur ? ' · အခု သုံးနေတယ်' : ''}</small>
+      <div class="ka"><button type="button" class="btn btn-quiet sm" data-kcopy="${esc(k.key)}">Copy</button>${cur ? '' : `<button type="button" class="btn btn-quiet sm" data-kuse="${esc(k.key)}">ဒီ key သုံးမယ်</button>`}${k.plan !== 'free' && (left !== null && left <= 5) ? '<a class="btn btn-primary sm" href="/buy">သက်တမ်းတိုးမယ်</a>' : ''}</div></div>`;
+  }).join('');
+  $$('[data-kcopy]').forEach(b => b.onclick = () => navigator.clipboard.writeText(b.dataset.kcopy).then(() => toast('Key ကို Copy ကူးပြီးပါပြီ')));
+  $$('[data-kuse]').forEach(b => b.onclick = async () => { KEY = b.dataset.kuse; if (await load()) { drawKeys(); toast('Key ပြောင်းပြီးပါပြီ — LIVE Studio ထဲက Overlay link ကိုလည်း ဒီ key ရဲ့ link နဲ့ လဲပါ'); } });
+}
+/* Pro: saved TikTok accounts (up to 3) — tap one to switch, × to forget it, the input + ချိတ်မယ် adds a new one */
+function drawAccounts() {
+  const box = $('acctBox'); if (!ME) return box.classList.add('hide');
+  const list = ME.accounts || [], max = ME.accountsMax || 1, cur = (ME.settings && ME.settings.username) || '';
+  if (max <= 1) { box.classList.remove('hide'); box.innerHTML = '<div class="hint2">Pro မှာ TikTok အကောင့် 3 ခုအထိ သိမ်းပြီး နေ့အလိုက် ပြောင်းလွှင့်လို့ ရပါတယ် · <a href="/buy">Pro ကြည့်မယ်</a></div>'; return; }
+  const next = ME.nextAccountAdd ? new Date(ME.nextAccountAdd).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+  box.classList.remove('hide');
+  box.innerHTML = `<div class="al">သိမ်းထားတဲ့ အကောင့်များ (${list.length}/${max})</div><div class="ac">${list.map(u => u.toLowerCase() === cur.toLowerCase()
+      ? `<span class="chip on">@${esc(u)}</span>`
+      : `<span class="chip" data-acct="${esc(u)}">@${esc(u)}<button type="button" class="x" data-acctx="${esc(u)}" aria-label="ဖယ်မယ်">×</button></span>`).join('')}${list.length < max ? '<span class="chip add" id="acctAdd">+ အကောင့်ထည့်</span>' : ''}</div>
+    <div class="hint2">နှိပ်ရုံနဲ့ ချက်ချင်း ပြောင်းလို့ရတယ် · တစ်ကြိမ်မှာ Live တစ်ခုပဲ${next ? ` · အကောင့်အသစ် ${next} ကျမှ ထည့်လို့ရမယ်` : ''}</div>`;
+  $$('[data-acct]').forEach(c => c.onclick = (e) => { if (e.target.dataset.acctx) return; $('username').value = c.dataset.acct; autosave(`@${c.dataset.acct} ကို ပြောင်းပြီးပါပြီ`); });
+  $$('[data-acctx]').forEach(x => x.onclick = async (e) => { e.stopPropagation(); if (!sure(x, 'ဖယ်?')) return;
+    const [ok, d] = await api('/api/me/accounts/remove', { key: KEY, username: x.dataset.acctx }); if (!ok) return toast(d.error || 'မရပါ');
+    ME.accounts = d.accounts; ME.nextAccountAdd = d.nextAccountAdd; drawAccounts(); toast('အကောင့် ဖယ်ပြီးပါပြီ'); });
+  if ($('acctAdd')) $('acctAdd').onclick = () => { $('username').value = ''; $('username').focus(); toast('TikTok username အသစ် ရိုက်ပြီး ချိတ်မယ် ကို နှိပ်ပါ'); };
+}
+const sure = (btn, msg) => { if (btn.dataset.sure === '1') return true; btn.dataset.sure = '1'; const o = btn.innerHTML; btn.innerHTML = msg; setTimeout(() => { if (btn.isConnected) { btn.dataset.sure = ''; btn.innerHTML = o; } }, 3000); return false; };
+function drawAuth() {
+  const g = !!AUTH.googleClientId, signed = !!AUTH.user;
+  $('gStep').classList.toggle('hide', !g);
+  $('formsStep').classList.toggle('hide', g && !signed);
+  $('gBtn').classList.toggle('hide', signed);
+  $('gAcct').classList.toggle('on', signed);
+  if (signed) $('gAcct').innerHTML = `${AUTH.user.picture ? `<img src="${esc(AUTH.user.picture)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<span><b>${esc(AUTH.user.name)}</b><small>${esc(AUTH.user.email)}</small></span>`;
+  $('loginTitle').lastChild.textContent = g && !signed ? 'Google နဲ့ ဝင်မယ်' : 'အခမဲ့ စမ်းသုံး';
+  drawKeys();
+}
+async function onGoogle(resp) {
+  $('gErr').textContent = '';
+  const [ok, d] = await api('/api/auth/google', { credential: resp.credential });
+  if (!ok) return ($('gErr').textContent = $('gateErr').textContent = d.error || 'Google login မအောင်မြင်ပါ');
+  if (document.body.classList.contains('gated')) { const nx = new URLSearchParams(location.search).get('next') || ''; return /^\/[a-z]/i.test(nx) && !nx.startsWith('//') ? location.assign(nx) : location.reload(); }
+  AUTH.user = d.user; AUTH.keys = d.keys || []; drawAuth();
+  if (KEY && !AUTH.keys.some(k => k.key === KEY)) await api('/api/auth/claim', { key: KEY }).then(([o, r]) => { if (o) AUTH.keys = r.keys; });
+  const k = bestKey();
+  if (k) { KEY = k.key; if (await load()) { $('loginModal').classList.add('hide'); toast('ဝင်ပြီးပါပြီ'); } }
+  else setTimeout(() => $('freeUser').focus(), 50);
+}
+function mountGoogle() {
+  if (!AUTH.googleClientId || AUTH.user || mountGoogle.done) return; mountGoogle.done = 1;
+  const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+  sc.onload = () => { google.accounts.id.initialize({ client_id: AUTH.googleClientId, callback: onGoogle, ux_mode: 'popup' });
+    google.accounts.id.renderButton($('gBtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: 300 });
+    google.accounts.id.renderButton($('gateBtn'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: 300 }); };
+  document.head.appendChild(sc);
+}
+async function bootAuth() {
+  try { AUTH = await (await fetch('/api/auth/me', { cache: 'no-store' })).json(); } catch {}
+  drawAuth(); mountGoogle();
+  if (AUTH.user && AUTH.keys.length) { const b = bestKey(); if (b && b.key !== KEY) { const had = KEY; KEY = b.key; if (had) setTimeout(() => toast('Pro key ကို အလိုလို ဖွင့်ထားပါတယ် — LIVE Studio ထဲက Overlay link ကို ဒီ key ရဲ့ link နဲ့ လဲပါ'), 1500); } }
+  if (AUTH.googleClientId && !AUTH.user && KEY) { /* old key-only login still works until the key is attached to an account */ }
+}
+$$('[data-bt]').forEach(b => b.onclick = () => { document.body.dataset.tab = b.dataset.bt; $$('[data-bt]').forEach(x => x.classList.toggle('on', x === b)); });
+
+// ---------------- start
+bootAuth().then(() => {
+  if (AUTH.googleClientId && !AUTH.user) { document.body.classList.add('gated'); $('gate').classList.remove('hide'); return; }
+  get('/api/scenes').then(s => { SCENES = s || {}; drawAll(); if (KEY) load(); refreshWeek(); refreshLive(); refreshGifts(); });
+});
+setInterval(() => { if (document.hidden) return; refreshLive(); refreshGifts(); if (ME) api('/api/me', { key: KEY }).then(([ok, d]) => { if (ok) { ME = d; status(d); nudge(); } }); }, 10000);
+let NUDGE_AT = 0;   /* quiet chat while live → remind the host to talk (TikTok lowers reach for unattended lives) */
+let PERF_AT = 0;   /* overlay too slow → tell the host once (fx.js switches 3D games to light quality by itself) */
+function perfNudge() { const p = ME && ME.perf; if (!p || Date.now() - PERF_AT < 900000) return;
+  if (p.low) { PERF_AT = Date.now(); toast('ဒီကွန်ပျူတာ နှေးလို့ ဂိမ်းကို ပေါ့ပါးမုဒ် အလိုလို ပြောင်းထားပါတယ် — ထစ်နေသေးရင် LIVE Studio ရဲ့ resolution / bitrate ကို လျှော့ပါ'); }
+  else if (p.fps < 22) { PERF_AT = Date.now(); toast(`Overlay နှေးနေတယ် (${p.fps} fps) — Studio Preview → Light mode ဖွင့်ပါ ဒါမှမဟုတ် တခြား program တွေ ပိတ်ပါ`); } }
+function nudge() { perfNudge(); if (!onAir() || (ME.quiet || 0) < 180 || Date.now() - NUDGE_AT < 600000) return; NUDGE_AT = Date.now(); toast('Comment တွေ ခဏ တိတ်နေတယ် — ကြည့်သူတွေကို နာမည်ခေါ်ပြီး တစ်ခုခု မေးကြည့်ပါ'); }
+setInterval(() => { if (!document.hidden) refreshWeek(); }, 60000);
+</script>
+<script src="/game-actions.js"></script>
+<script src="/site/studio-alerts.js"></script>
+<script src="/site/studio-pads.js"></script>
+<script src="/site/studio.js"></script>
+
+
+</body></html></pre>
+        </body>
+    </html>
